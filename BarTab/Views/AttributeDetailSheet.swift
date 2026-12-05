@@ -166,7 +166,7 @@ struct AttributeDetailSheet: View {
                     .padding(.bottom, BartapSpacing.lg)
                 }
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Attribute"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

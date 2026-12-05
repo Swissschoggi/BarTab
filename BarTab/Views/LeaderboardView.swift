@@ -114,7 +114,7 @@ struct LeaderboardView: View {
                     .padding(.top, BartapSpacing.xs)
                 }
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Leaderboard"))
             .navigationBarTitleDisplayMode(.inline)
         }

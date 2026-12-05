@@ -54,8 +54,12 @@ struct BartapApp: App {
         .withRenderingMode(.alwaysTemplate)
 
         let barAppearance = UINavigationBarAppearance()
-        barAppearance.configureWithOpaqueBackground()
-        barAppearance.backgroundColor = .BartapBackgroundTint
+        barAppearance.configureWithTransparentBackground()
+        barAppearance.backgroundColor = .clear
+        barAppearance.shadowColor = .clear
+        barAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor.BartapPrimaryTint
+        ]
 
         let navigationBar = UINavigationBar.appearance()
         navigationBar.backIndicatorImage = backArrow

@@ -397,12 +397,12 @@ struct NearbyView: View {
                 }
 
                     // Segment control
-                    Picker(String(localized: "Display mode"), selection: $displayMode) {
-                        ForEach(DisplayMode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
-                        }
+                    BartapSegmentedControl(
+                        items: DisplayMode.allCases,
+                        selection: $displayMode
+                    ) { mode in
+                        mode.rawValue
                     }
-                    .pickerStyle(.segmented)
                     .padding(.horizontal, 4)
 
                     if displayMode == .bars {
@@ -418,7 +418,7 @@ struct NearbyView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 30)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .scrollDismissesKeyboard(.immediately)
             .refreshable {
                 await refreshBars()
@@ -559,7 +559,7 @@ struct NearbyView: View {
                 }
                 .padding(BartapSpacing.lg)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Search area"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1518,7 +1518,7 @@ private struct AreaCoverageSheet: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Price coverage"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1754,7 +1754,7 @@ private struct LocationSearchSheet: View {
                 }
                 .listStyle(.plain)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Search a place"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -327,7 +327,7 @@ struct AddPriceView: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle(editingPrice != nil ? "Edit Price" : "New Price")
             .navigationBarTitleDisplayMode(.inline)

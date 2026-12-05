@@ -115,7 +115,7 @@ struct RequestBrandSheet: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle(String(localized: "Request a brand"))
             .navigationBarTitleDisplayMode(.inline)

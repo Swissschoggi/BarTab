@@ -717,7 +717,7 @@ struct FriendsView: View {
                 FollowingListView()
             }
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Friends"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.BartapBackground, for: .navigationBar)
@@ -799,9 +799,9 @@ struct HereNowView: View {
                 .padding(.vertical, BartapSpacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Here now"))
         .navigationBarTitleDisplayMode(.inline)
         .task {

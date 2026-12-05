@@ -37,11 +37,7 @@ struct MainTabView: View {
     @State private var showingOnboarding = false
     @State private var firstPriceBar: Bar? = nil
 
-    // Swipeable tab bar state
-    @State private var tabBarWidth: CGFloat = 0
-    @State private var dragOffset: CGFloat = 0
-    @State private var dragStartIndex: Int = 0
-    @State private var isTabDragging = false
+    @Namespace private var tabNamespace
 
     private var adminBadgeCount: Int {
         guard userSession.currentUser?.isAdmin == true else { return 0 }
@@ -49,48 +45,6 @@ struct MainTabView: View {
     }
 
     private var tabCount: Int { Tab.allCases.count }
-
-    private var selectedIndex: Int {
-        Tab.allCases.firstIndex(of: selectedTab) ?? 0
-    }
-
-    private var tabWidth: CGFloat {
-        guard tabBarWidth > 0 else { return 80 }
-        return tabBarWidth / CGFloat(tabCount)
-    }
-
-    /// The tab the pill is anchored to while dragging vs. the committed
-    /// selection at rest.
-    private var activeBaseIndex: Int {
-        isTabDragging ? dragStartIndex : selectedIndex
-    }
-
-    /// Rubber-banded drag offset so the pill resists at the edges.
-    private var clampedDragOffset: CGFloat {
-        let base = activeBaseIndex
-        let minX = -CGFloat(base) * tabWidth
-        let maxX = CGFloat(tabCount - 1 - base) * tabWidth
-
-        var value = dragOffset
-        if value < minX {
-            value = minX + (value - minX) * 0.35
-        } else if value > maxX {
-            value = maxX + (value - maxX) * 0.35
-        }
-        return value
-    }
-
-    /// Horizontal position of the pill's leading edge (plus inner inset).
-    private var pillOffsetX: CGFloat {
-        CGFloat(activeBaseIndex) * tabWidth + 2 + clampedDragOffset
-    }
-
-    /// The pill stretches slightly while dragging, like a pulled droplet.
-    private var pillStretch: CGFloat {
-        guard tabWidth > 0 else { return 1 }
-        let intensity = min(abs(clampedDragOffset) / tabWidth, 1)
-        return 1 + intensity * 0.18
-    }
 
     var body: some View {
 
@@ -177,92 +131,40 @@ struct MainTabView: View {
     // MARK: - Tab bar
 
     private var tabBar: some View {
-        ZStack(alignment: .topLeading) {
-
-            // Layer 1: unselected labels (gray) + tap targets
-            HStack(spacing: 0) {
-                ForEach(Tab.allCases, id: \.self) { tab in
-                    Button {
-                        selectTab(tab, haptic: .lightTap)
-                    } label: {
-                        tabLabel(tab: tab, isSelected: false)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(tab == selectedTab ? .isSelected : [])
+        HStack(spacing: 2) {
+            ForEach(Tab.allCases, id: \.self) { tab in
+                Button {
+                    selectTab(tab, haptic: .lightTap)
+                } label: {
+                    tabLabel(tab: tab, isSelected: tab == selectedTab)
                 }
+                .buttonStyle(BartapPressableStyle(scale: 0.92))
+                .accessibilityAddTraits(tab == selectedTab ? .isSelected : [])
             }
-
-            // Layer 2: fluid selection pill (slides above the gray labels)
-            Capsule()
-                .fill(Color.BartapPrimary)
-                .frame(width: max(tabWidth - 4, 0), height: 40)
-                .offset(x: pillOffsetX)
-                .scaleEffect(x: pillStretch, y: 1, anchor: .center)
-
-            // Layer 3: selected label (white), drawn above the pill
-            HStack(spacing: 0) {
-                ForEach(Tab.allCases, id: \.self) { tab in
-                    if tab == selectedTab {
-                        tabLabel(tab: tab, isSelected: true)
-                    } else {
-                        Color.clear
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
-                }
-            }
-            .allowsHitTesting(false)
         }
-        .frame(height: 40)
-        .background(
-            GeometryReader { proxy in
-                Color.clear
-                    .onAppear { tabBarWidth = proxy.size.width }
-                    .onChange(of: proxy.size.width) { width in
-                        tabBarWidth = width
-                    }
-            }
-        )
-        .simultaneousGesture(tabBarSwipeGesture)
         .padding(6)
-        .background(.ultraThinMaterial)
-        .clipShape(
-            RoundedRectangle(cornerRadius: BartapRadius.sheet, style: .continuous)
-        )
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: BartapRadius.sheet, style: .continuous)
-                .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
-        .padding(.horizontal, BartapSpacing.lg)
-        .padding(.bottom, BartapSpacing.lg)
+        .shadow(color: .black.opacity(0.14), radius: 20, x: 0, y: 8)
+        .padding(.horizontal, 18)
+        .padding(.bottom, 6)
+        .simultaneousGesture(tabBarSwipeGesture)
     }
 
     private var tabBarSwipeGesture: some Gesture {
-        DragGesture(minimumDistance: 10, coordinateSpace: .local)
-            .onChanged { value in
-                guard tabBarWidth > 0 else { return }
-
-                if !isTabDragging {
-                    isTabDragging = true
-                    dragStartIndex = min(
-                        max(Int(value.startLocation.x / tabWidth), 0),
-                        tabCount - 1
-                    )
-                }
-                dragOffset = value.translation.width
-            }
+        DragGesture(minimumDistance: 24, coordinateSpace: .local)
             .onEnded { value in
-                isTabDragging = false
-                guard tabBarWidth > 0 else { return }
+                guard abs(value.translation.width) > abs(value.translation.height),
+                      abs(value.translation.width) > 30 else { return }
 
-                // Snap to the tab under the finger, anchored to where the
-                // press started.
-                let rawPosition = CGFloat(dragStartIndex) * tabWidth + dragOffset
-                let targetIndex = min(
-                    max(Int((rawPosition / tabWidth).rounded()), 0),
-                    tabCount - 1
-                )
-
-                selectTab(Tab.allCases[targetIndex], haptic: .selection)
+                let current = Tab.allCases.firstIndex(of: selectedTab) ?? 0
+                let step = value.translation.width < 0 ? 1 : -1
+                let target = min(max(current + step, 0), tabCount - 1)
+                guard target != current else { return }
+                selectTab(Tab.allCases[target], haptic: .selection)
             }
     }
 
@@ -275,7 +177,6 @@ struct MainTabView: View {
 
         withAnimation(.spring(response: 0.38, dampingFraction: 0.82)) {
             selectedTab = tab
-            dragOffset = 0
         }
     }
 
@@ -291,10 +192,10 @@ struct MainTabView: View {
 
         let badge = (tab == .profile) ? adminBadgeCount : 0
 
-        return HStack(spacing: 4) {
+        return VStack(spacing: 3) {
 
             Image(systemName: tab.icon)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 18, weight: .semibold))
                 .overlay(alignment: .topTrailing) {
                     if badge > 0 {
                         Text("\(badge)")
@@ -308,20 +209,21 @@ struct MainTabView: View {
                     }
                 }
 
+            Text(tab.title)
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+        }
+        .foregroundColor(isSelected ? .BartapPrimary : .BartapSecondary)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background {
             if isSelected {
-                Text(tab.title)
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .transition(.scale.combined(with: .opacity))
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.BartapPrimary.opacity(0.12))
+                    .matchedGeometryEffect(id: "tabSelection", in: tabNamespace)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .foregroundColor(
-            isSelected
-                ? .white
-                : .BartapSecondary.opacity(0.8)
-        )
         .contentShape(Rectangle())
         .accessibilityLabel(Text(tab.title))
     }

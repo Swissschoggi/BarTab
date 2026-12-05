@@ -77,7 +77,7 @@ struct GroupPlanningView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 20)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Groups"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingCreateGroup) {

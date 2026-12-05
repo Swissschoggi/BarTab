@@ -71,7 +71,7 @@ struct BadgeGridView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 20)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Badges"))
         .navigationBarTitleDisplayMode(.inline)
     }

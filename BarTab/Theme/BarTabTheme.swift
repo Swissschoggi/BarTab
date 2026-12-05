@@ -15,10 +15,101 @@ enum BartapSpacing {
 // MARK: - Corner radius scale
 
 enum BartapRadius {
-    static let sheet: CGFloat = 20
-    static let card: CGFloat = 16
-    static let control: CGFloat = 12
+    static let sheet: CGFloat = 24
+    static let card: CGFloat = 20
+    static let control: CGFloat = 14
     static let chip: CGFloat = 8
+}
+
+// MARK: - Layered background
+
+/// Warm layered gradient used behind every screen, mirroring the
+/// canvas + radial glow treatment from the reference design system.
+struct BartapBackground: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color.BartapBackground,
+                    Color.BartapBackground,
+                    Color.BartapPrimary.opacity(0.07)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            RadialGradient(
+                colors: [Color.BartapAccent.opacity(0.16), .clear],
+                center: .topTrailing,
+                startRadius: 10,
+                endRadius: 520
+            )
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Subtle scale/opacity press feedback shared by pill and tab controls.
+struct BartapPressableStyle: ButtonStyle {
+    var scale: CGFloat = 0.96
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1)
+            .opacity(configuration.isPressed ? 0.86 : 1)
+            .animation(.spring(response: 0.28, dampingFraction: 0.65), value: configuration.isPressed)
+    }
+}
+
+/// Capsule segmented control with a sliding fill, matching the
+/// reference design system's mode switcher.
+struct BartapSegmentedControl<Item: Hashable>: View {
+    let items: [Item]
+    @Binding var selection: Item
+    let title: (Item) -> String
+    @Namespace private var namespace
+
+    init(items: [Item],
+         selection: Binding<Item>,
+         title: @escaping (Item) -> String) {
+        self.items = items
+        self._selection = selection
+        self.title = title
+    }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items, id: \.self) { item in
+                Button {
+                    HapticEngine.lightTap()
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
+                        selection = item
+                    }
+                } label: {
+                    Text(title(item))
+                        .font(.caption.weight(selection == item ? .semibold : .regular))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .foregroundColor(selection == item ? .white : .BartapText)
+                        .background {
+                            if selection == item {
+                                Capsule(style: .continuous)
+                                    .fill(Color.BartapPrimary)
+                                    .matchedGeometryEffect(id: "segment", in: namespace)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(4)
+        .background(Color.BartapCardFill, in: Capsule(style: .continuous))
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
+    }
 }
 
 // MARK: - Typographic scale
@@ -105,7 +196,7 @@ extension View {
         cornerRadius: CGFloat = BartapRadius.card,
         fill: Color = Color.BartapCardFill,
         padding: CGFloat = BartapSpacing.md,
-        shadow: Bool = false
+        shadow: Bool = true
     ) -> some View {
         self
             .padding(padding)
@@ -125,13 +216,13 @@ extension View {
                     cornerRadius: cornerRadius,
                     style: .continuous
                 )
-                .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
             .shadow(
-                color: Color.black.opacity(shadow ? 0.04 : 0),
-                radius: shadow ? 8 : 0,
+                color: Color.black.opacity(shadow ? 0.06 : 0),
+                radius: shadow ? 14 : 0,
                 x: 0,
-                y: shadow ? 2 : 0
+                y: shadow ? 8 : 0
             )
     }
 }
@@ -141,20 +232,27 @@ extension View {
 extension View {
 
     func BartapPrimaryButton(
-        cornerRadius: CGFloat = BartapRadius.control
+        cornerRadius: CGFloat = 16
     ) -> some View {
         self
             .font(.BartapBodySemibold)
             .foregroundColor(.white)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
-            .background(Color.BartapPrimary)
+            .background(
+                LinearGradient(
+                    colors: [Color.BartapPrimary, Color.BartapPrimaryDeep],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
             .clipShape(
                 RoundedRectangle(
                     cornerRadius: cornerRadius,
                     style: .continuous
                 )
             )
+            .shadow(color: Color.BartapPrimary.opacity(0.32), radius: 14, x: 0, y: 7)
     }
 
     /// Quiet secondary action.
@@ -166,14 +264,15 @@ extension View {
             .foregroundColor(.BartapText)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
-            .background(Color.BartapSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
+            .shadow(color: Color.black.opacity(0.06), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -185,12 +284,15 @@ extension View {
         color: Color = .BartapPrimary
     ) -> some View {
         self
-            .font(.BartapCaption)
+            .font(.BartapCaption.weight(.semibold))
             .foregroundColor(color)
-            .padding(.horizontal, BartapSpacing.sm)
-            .padding(.vertical, 6)
-            .background(color.opacity(0.1))
-            .clipShape(Capsule())
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(color.opacity(0.13), in: Capsule(style: .continuous))
+            .overlay(
+                Capsule(style: .continuous)
+                    .stroke(color.opacity(0.18), lineWidth: 1)
+            )
     }
 }
 
@@ -203,22 +305,22 @@ struct BartapSectionHeader: View {
 
     var body: some View {
         HStack {
-            Text(title)
-                .font(.BartapHeading)
-                .tracking(-0.2)
-                .foregroundColor(.BartapText)
+            Text(title.uppercased())
+                .font(.BartapCaption.weight(.bold))
+                .tracking(1.8)
+                .foregroundColor(.BartapPrimary)
 
             Spacer()
 
             if let count = count {
                 Text("\(count)")
-                    .font(.BartapSmall)
+                    .font(.BartapSmall.weight(.semibold))
                     .foregroundColor(.BartapPrimary)
-                    .padding(.horizontal, BartapSpacing.xs)
+                    .padding(.horizontal, 9)
                     .padding(.vertical, 3)
                     .background(
-                        Capsule()
-                            .fill(Color.BartapPrimary.opacity(0.1))
+                        Capsule(style: .continuous)
+                            .fill(Color.BartapPrimary.opacity(0.12))
                     )
             }
         }
@@ -252,8 +354,9 @@ where Data.Element: Identifiable {
         )
         .overlay(
             RoundedRectangle(cornerRadius: BartapRadius.card, style: .continuous)
-                .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
+        .shadow(color: Color.black.opacity(0.05), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -309,8 +412,9 @@ struct BartapInfoBar: View {
         .clipShape(RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
-                .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
+        .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 5)
     }
 }
 
@@ -322,13 +426,13 @@ struct BartapFieldStyle: TextFieldStyle {
             .font(.BartapBody)
             .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, 12)
-            .background(Color.BartapSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
-                RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
-                    .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
     }
 }
@@ -338,13 +442,13 @@ extension View {
         self
             .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, 12)
-            .background(Color.BartapSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
-                RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
-                    .stroke(Color.BartapCardBorder, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
     }
 }
@@ -449,15 +553,19 @@ struct EmptyStateView: View {
     let message: String
 
     var body: some View {
-        VStack(spacing: BartapSpacing.sm) {
-            Image(systemName: icon)
-                .font(.BartapEmptyIcon)
-                .foregroundColor(.BartapPrimary.opacity(0.5))
-                .accessibilityHidden(true)
+        VStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(Color.BartapPrimary.opacity(0.12))
+                    .frame(width: 92, height: 92)
+                Image(systemName: icon)
+                    .font(.system(size: 36, weight: .semibold))
+                    .foregroundColor(.BartapPrimary)
+                    .accessibilityHidden(true)
+            }
 
             Text(title)
-                .font(.BartapBodySemibold)
-                .tracking(-0.2)
+                .font(.BartapTitle)
                 .foregroundColor(.BartapText)
 
             Text(message)
@@ -468,7 +576,16 @@ struct EmptyStateView: View {
                 .padding(.horizontal, BartapSpacing.lg)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, BartapSpacing.xl)
+        .padding(28)
+        .background(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(Color.BartapCardFill)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.06), radius: 18, x: 0, y: 10)
     }
 }
 
@@ -480,10 +597,10 @@ struct BartapSearchField: View {
     var placeholder: String = "Search..."
 
     var body: some View {
-        HStack(spacing: BartapSpacing.xs) {
+        HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
-                .foregroundColor(.BartapSecondary)
-                .font(.BartapBody)
+                .foregroundColor(.BartapPrimary)
+                .font(.BartapBody.weight(.semibold))
 
             TextField(placeholder, text: $text)
                 .font(.BartapBody)
@@ -497,9 +614,16 @@ struct BartapSearchField: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(.BartapSecondary)
                 }
+                .buttonStyle(BartapPressableStyle(scale: 0.85))
             }
         }
-        .BartapFieldSurface()
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(Color.BartapCardFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
     }
 }
 

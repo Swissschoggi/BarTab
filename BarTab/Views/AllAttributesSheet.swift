@@ -41,7 +41,7 @@ struct AllAttributesSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "All Attributes"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

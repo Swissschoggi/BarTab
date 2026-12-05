@@ -60,7 +60,7 @@ struct ActivityFeedView: View {
             .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, BartapSpacing.lg)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Activity"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable {

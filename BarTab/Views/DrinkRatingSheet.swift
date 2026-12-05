@@ -109,7 +109,7 @@ struct DrinkRatingSheet: View {
                 }
                 .padding(.horizontal)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
