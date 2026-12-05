@@ -495,7 +495,7 @@ struct SettingsView: View {
                 .padding(.top, 20)
                 .padding(.bottom, 30)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -663,7 +663,7 @@ private struct EditUsernameSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Edit Username"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -808,7 +808,7 @@ private struct ChangePasswordSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Change Password"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -936,7 +936,7 @@ private struct DeleteAccountSheet: View {
                 Spacer()
             }
             .padding(.horizontal, 24)
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "Delete Account"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

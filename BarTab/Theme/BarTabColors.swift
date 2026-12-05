@@ -59,6 +59,22 @@ extension Color {
 
     static let BartapPrimary = Color(.BartapPrimaryTint)
 
+    /// Deeper burgundy used as the second stop of the primary gradient.
+    static let BartapPrimaryDeep = BartapAdaptive(
+        light: UIColor(
+            red: 0x4A / 255,
+            green: 0x18 / 255,
+            blue: 0x24 / 255,
+            alpha: 1
+        ),
+        dark: UIColor(
+            red: 0xB0 / 255,
+            green: 0x6A / 255,
+            blue: 0x7C / 255,
+            alpha: 1
+        )
+    )
+
     // MARK: - Accent (gold)
 
     static let BartapAccent = BartapAdaptive(

@@ -28,7 +28,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            Color.BartapBackground.ignoresSafeArea()
+            BartapBackground()
 
             VStack(spacing: 0) {
                 // Progress indicator

@@ -74,7 +74,7 @@ struct RateBarSheet: View {
             }
             .padding()
             .background(
-                Color.BartapBackground.ignoresSafeArea()
+                BartapBackground()
             )
             .navigationTitle(String(localized: "Rate this bar"))
             .navigationBarTitleDisplayMode(.inline)

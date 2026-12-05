@@ -73,7 +73,7 @@ struct PassportView: View {
             .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, BartapSpacing.md)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Passport"))
         .navigationBarTitleDisplayMode(.inline)
     }

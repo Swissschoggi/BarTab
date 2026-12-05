@@ -61,7 +61,7 @@ struct AdminBrandRequestsView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 20)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Brand requests"))
         .navigationBarTitleDisplayMode(.inline)
         .alert(String(localized: "Delete this request?"), isPresented: $showingDeleteConfirmation) {

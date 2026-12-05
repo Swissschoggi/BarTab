@@ -87,7 +87,7 @@ struct FindUsersView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 20)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Find Friends"))
         .navigationBarTitleDisplayMode(.inline)
     }

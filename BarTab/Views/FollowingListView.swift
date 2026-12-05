@@ -51,7 +51,7 @@ struct FollowingListView: View {
                 }
             }
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .navigationTitle(String(localized: "Following"))
         .navigationBarTitleDisplayMode(.inline)
         .task {

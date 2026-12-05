@@ -119,7 +119,7 @@ struct SetAlertSheet: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle(String(localized: "Price Alert"))
             .navigationBarTitleDisplayMode(.inline)

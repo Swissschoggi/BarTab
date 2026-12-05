@@ -183,7 +183,7 @@ struct PlanNightOutSheet: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .navigationTitle(String(localized: "New Night Out"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

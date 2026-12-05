@@ -82,7 +82,7 @@ struct ForgotPasswordView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 24)
         }
-        .background(Color.BartapBackground.ignoresSafeArea())
+        .background(BartapBackground())
         .scrollDismissesKeyboard(.immediately)
         .navigationTitle(String(localized: "Reset Password"))
         .navigationBarTitleDisplayMode(.inline)

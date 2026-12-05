@@ -157,7 +157,7 @@ struct BarView: View {
                     .padding(.top, BartapSpacing.sm)
                     .padding(.bottom, 32)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .refreshable {
                 syncFromRepository()
             }

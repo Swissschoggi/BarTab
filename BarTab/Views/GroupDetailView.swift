@@ -191,7 +191,7 @@ struct GroupDetailView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 20)
                 }
-                .background(Color.BartapBackground.ignoresSafeArea())
+                .background(BartapBackground())
                 .navigationTitle(group.name)
                 .navigationBarTitleDisplayMode(.inline)
                 .sheet(isPresented: $showingNewPoll) {

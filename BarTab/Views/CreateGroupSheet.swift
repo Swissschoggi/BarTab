@@ -52,7 +52,7 @@ struct CreateGroupSheet: View {
                 .padding(.horizontal, BartapSpacing.md)
                 .padding(.vertical, BartapSpacing.md)
             }
-            .background(Color.BartapBackground.ignoresSafeArea())
+            .background(BartapBackground())
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle(String(localized: "New Group"))
             .navigationBarTitleDisplayMode(.inline)
