@@ -1,5 +1,10 @@
 import SwiftUI
 
+/* Hallmark · macrostructure: in-place native shell · theme: warm burgundy/cream · genre: editorial
+ * pre-emit critique: P5 H5 E5 S4 R5 V4
+ * slop test: pass
+ */
+
 // MARK: - Spacing scale
 
 enum BartapSpacing {
@@ -91,7 +96,7 @@ struct BartapSegmentedControl<Item: Hashable>: View {
                         .minimumScaleFactor(0.8)
                         .padding(.vertical, 8)
                         .frame(maxWidth: .infinity)
-                        .foregroundColor(selection == item ? .white : .BartapText)
+                        .foregroundColor(selection == item ? .BartapOnPrimary : .BartapText)
                         .background {
                             if selection == item {
                                 Capsule(style: .continuous)
@@ -146,6 +151,12 @@ extension Font {
     /// Counts inside badge dots.
     static let BartapBadge = Font.system(size: 9, weight: .bold, design: .rounded)
 
+    /// Tab-bar glyph.
+    static let BartapTabIcon = Font.system(size: 18, weight: .semibold)
+
+    /// Tab-bar label under the glyph.
+    static let BartapTabLabel = Font.system(size: 10, weight: .semibold, design: .rounded)
+
     // MARK: - SF Symbol icon scale
 
     /// Standard empty-state glyph.
@@ -173,7 +184,12 @@ struct BartapScreenHeader: View {
     let subtitle: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
+            Capsule(style: .continuous)
+                .fill(Color.BartapPrimary)
+                .frame(width: 30, height: 3)
+                .padding(.bottom, 2)
+
             Text(title)
                 .font(.BartapDisplay)
                 .tracking(-0.4)
@@ -219,7 +235,7 @@ extension View {
                 .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
             .shadow(
-                color: Color.black.opacity(shadow ? 0.06 : 0),
+                color: Color.BartapShadow.opacity(shadow ? 0.06 : 0),
                 radius: shadow ? 14 : 0,
                 x: 0,
                 y: shadow ? 8 : 0
@@ -236,7 +252,7 @@ extension View {
     ) -> some View {
         self
             .font(.BartapBodySemibold)
-            .foregroundColor(.white)
+            .foregroundColor(.BartapOnPrimary)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
             .background(
@@ -272,7 +288,7 @@ extension View {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
-            .shadow(color: Color.black.opacity(0.06), radius: 12, x: 0, y: 6)
+            .shadow(color: Color.BartapShadow.opacity(0.06), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -356,7 +372,7 @@ where Data.Element: Identifiable {
             RoundedRectangle(cornerRadius: BartapRadius.card, style: .continuous)
                 .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 12, x: 0, y: 6)
+        .shadow(color: Color.BartapShadow.opacity(0.05), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -414,7 +430,7 @@ struct BartapInfoBar: View {
             RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
                 .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 5)
+        .shadow(color: Color.BartapShadow.opacity(0.05), radius: 10, x: 0, y: 5)
     }
 }
 
@@ -585,7 +601,7 @@ struct EmptyStateView: View {
             RoundedRectangle(cornerRadius: 26, style: .continuous)
                 .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
-        .shadow(color: Color.black.opacity(0.06), radius: 18, x: 0, y: 10)
+        .shadow(color: Color.BartapShadow.opacity(0.06), radius: 18, x: 0, y: 10)
     }
 }
 

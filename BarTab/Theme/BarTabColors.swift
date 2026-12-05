@@ -75,6 +75,21 @@ extension Color {
         )
     )
 
+    // MARK: - Fixed semantic colors
+
+    /// Content drawn on top of a filled primary/colored surface.
+    static let BartapOnPrimary = Color.white
+
+    /// Neutral shadow/scrim color; always used with an explicit opacity.
+    static let BartapShadow = Color.black
+
+    /// Google's brand blue, only used on the third-party sign-in mark.
+    static let BartapGoogleBlue = Color(
+        red: 0.26,
+        green: 0.52,
+        blue: 0.96
+    )
+
     // MARK: - Accent (gold)
 
     static let BartapAccent = BartapAdaptive(

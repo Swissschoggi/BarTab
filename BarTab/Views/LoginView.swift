@@ -363,10 +363,8 @@ struct LoginView: View {
                     ProgressView()
                 } else {
                     Text("G")
-                        .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(
-                            Color(red: 0.26, green: 0.52, blue: 0.96)
-                        )
+                        .font(.BartapStat)
+                        .foregroundColor(.BartapGoogleBlue)
                 }
 
                 Text(isGoogleSigningIn ? String(localized: "Connecting…") : String(localized: "Continue with Google"))
@@ -375,7 +373,7 @@ struct LoginView: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
-            .background(Color.white)
+            .background(Color.BartapOnPrimary)
             .clipShape(
                 RoundedRectangle(
                     cornerRadius: BartapRadius.control,

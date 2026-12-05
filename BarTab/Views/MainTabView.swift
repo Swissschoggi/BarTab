@@ -148,7 +148,7 @@ struct MainTabView: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.14), radius: 20, x: 0, y: 8)
+        .shadow(color: .BartapShadow.opacity(0.14), radius: 20, x: 0, y: 8)
         .padding(.horizontal, 18)
         .padding(.bottom, 6)
         .simultaneousGesture(tabBarSwipeGesture)
@@ -195,12 +195,12 @@ struct MainTabView: View {
         return VStack(spacing: 3) {
 
             Image(systemName: tab.icon)
-                .font(.system(size: 18, weight: .semibold))
+                .font(.BartapTabIcon)
                 .overlay(alignment: .topTrailing) {
                     if badge > 0 {
                         Text("\(badge)")
                             .font(.BartapBadge)
-                            .foregroundColor(.white)
+                            .foregroundColor(.BartapOnPrimary)
                             .frame(width: 15, height: 15)
                             .background(Color.BartapDanger)
                             .clipShape(Circle())
@@ -210,7 +210,7 @@ struct MainTabView: View {
                 }
 
             Text(tab.title)
-                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .font(.BartapTabLabel)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
