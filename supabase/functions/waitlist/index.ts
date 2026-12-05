@@ -5,20 +5,21 @@
 // must first pass a server-side Cloudflare Turnstile check, and per-IP rate
 // limiting caps how many submissions one address can make.
 //
-// After a new signup is stored, a welcome email is sent via Brevo's
-// transactional API (free tier: 300 emails/day). If BREVO_API_KEY is not set,
-// email sending is skipped and the signup still succeeds.
+// After a new signup is stored, a welcome email is sent via Resend's
+// transactional API. If RESEND_API_KEY is not set, email sending is skipped
+// and the signup still succeeds.
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const TURNSTILE_SECRET = Deno.env.get("TURNSTILE_SECRET")!;
 
-// Brevo (https://brevo.com) — transactional email. Optional: when absent the
+// Resend (https://resend.com) — transactional email. Optional: when absent the
 // function still accepts signups, it just doesn't send the welcome email.
-const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY");
-const BREVO_SENDER_EMAIL = Deno.env.get("BREVO_SENDER_EMAIL") ?? "no-reply@bartap.info";
-const BREVO_SENDER_NAME = Deno.env.get("BREVO_SENDER_NAME") ?? "Bartap";
-const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
+// RESEND_FROM_EMAIL must be an address on a domain verified in Resend.
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const RESEND_FROM_EMAIL = Deno.env.get("RESEND_FROM_EMAIL") ?? "no-reply@bartap.info";
+const RESEND_FROM_NAME = Deno.env.get("RESEND_FROM_NAME") ?? "Bartap";
+const RESEND_API_URL = "https://api.resend.com/emails";
 
 // Comma-separated list of origins allowed to call this endpoint. Browsers
 // enforce CORS, so requests from any other origin won't be able to read the
@@ -128,7 +129,7 @@ async function emailExists(email: string): Promise<boolean> {
 }
 
 async function sendWelcomeEmail(email: string): Promise<void> {
-  if (!BREVO_API_KEY) return;
+  if (!RESEND_API_KEY) return;
 
   const subject = "You're on the Bartap list 🍻";
   const textContent =
@@ -142,18 +143,18 @@ async function sendWelcomeEmail(email: string): Promise<void> {
     `<p>The Bartap team</p>`;
 
   try {
-    await fetch(BREVO_API_URL, {
+    await fetch(RESEND_API_URL, {
       method: "POST",
       headers: {
-        "api-key": BREVO_API_KEY,
+        Authorization: `Bearer ${RESEND_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sender: { name: BREVO_SENDER_NAME, email: BREVO_SENDER_EMAIL },
-        to: [{ email }],
+        from: `${RESEND_FROM_NAME} <${RESEND_FROM_EMAIL}>`,
+        to: [email],
         subject,
-        htmlContent,
-        textContent,
+        html: htmlContent,
+        text: textContent,
       }),
     });
   } catch {
