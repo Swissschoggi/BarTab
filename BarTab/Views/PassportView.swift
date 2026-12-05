@@ -115,7 +115,7 @@ struct PassportView: View {
         .background(
             LinearGradient(
                 colors: [
-                    Color(red: 0x3E / 255, green: 0x14 / 255, blue: 0x20 / 255),
+                    Color.BartapPrimaryDeep,
                     Color.BartapAccent
                 ],
                 startPoint: .topLeading,
