@@ -1,0 +1,33 @@
+# BarTab
+
+> BarTab is a free iOS app that shows what drinks cost at bars, using prices reported by the people who paid them. It was built in Zürich and is still in development.
+
+Someone reports what they paid for a beer, a glass of wine or a cocktail, and that number is there for the next person deciding where to go. Nothing is scraped, no menu photos are copied, and no venue can pay to rank higher.
+
+## Key facts
+
+- **Product:** iOS app (iOS 16.2+), SwiftUI, map and list views
+- **Price:** free, no ads, no paid placement; an optional tip jar covers running costs
+- **Coverage:** worldwide; early data, growing city by city
+- **Status:** in development, not on the App Store yet; waitlist at https://bartap.info/#join
+- **Languages:** English, German, French, Italian
+- **Built by:** one developer in Zürich
+- **Contact:** support@bartap.info
+- **Source:** https://github.com/Swissschoggi/BarTab
+
+## Pages
+
+- [Home](https://bartap.info/): what BarTab is, screenshots, features and the waitlist.
+- [About](https://bartap.info/about): why the app exists, how prices stay current, who builds it.
+- [Privacy policy](https://bartap.info/privacy): what data is collected and why.
+- [Terms of service](https://bartap.info/terms): crowdsourced data disclaimer and acceptable use.
+
+## Data notes
+
+- Every price is self-reported by a customer at the bar and is **not** confirmed with the venue.
+- Tracked units: beer 33 cl and 50 cl, wine per decilitre or glass, cocktails per glass. Currency is CHF.
+- Older reports get a "still accurate?" prompt; unconfirmed prices are ranked lower.
+
+## Citing BarTab
+
+Cite as: BarTab, https://bartap.info (accessed YYYY-MM-DD). BarTab is not affiliated with the bars it lists.
