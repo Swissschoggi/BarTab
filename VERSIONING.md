@@ -82,7 +82,7 @@ Example entry:
 3. Test on a physical device (location, push, auth flows).
 4. Update `CHANGELOG.md`: move `Unreleased` → version + date.
 5. Deploy backend migrations and edge functions; verify in production.
-6. Deploy website (Vercel); verify waitlist end-to-end.
+6. Deploy website (Coolify); verify waitlist end-to-end.
 7. Upload build to App Store Connect; submit for review.
 8. Tag the git commit: `git tag v1.2.0 && git push --tags`.
 9. Update footer/legal “last updated” dates if needed.
