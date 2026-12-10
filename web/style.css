@@ -43,6 +43,7 @@ body {
 .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 a { color: var(--gold); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+main p a, main li a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--wine); color: #fff; }
 
@@ -105,7 +106,7 @@ nav {
 .hero .lede { color: var(--muted); font-size: 19px; max-width: 31em; margin-bottom: 34px; }
 .hero .kicker {
   color: var(--rose); font-size: 13px; font-weight: 600; letter-spacing: .05em;
-  text-transform: uppercase; margin-bottom: 16px;
+  text-transform: uppercase; margin-bottom: 16px; text-wrap: balance;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -283,7 +284,7 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 /* ---------- Legal pages ---------- */
 .legal-wrap { padding: 72px 24px 96px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; max-width: 1040px; }
 .legal-header { grid-column: 1 / -1; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-.legal-header h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.03em; }
+.legal-header h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
 .last-updated { color: var(--muted); font-size: 15px; margin-top: 12px; }
 .toc { position: sticky; top: 100px; align-self: start; font-size: 14px; }
 .toc p { color: var(--muted); margin-bottom: 10px; }
@@ -297,11 +298,13 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 .legal-sec h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 14px; }
 .legal-sec p, .legal-sec li { font-size: 16.5px; line-height: 1.75; color: rgba(245, 240, 232, .86); }
 .legal-sec p + p { margin-top: 14px; }
-.legal-sec ul { margin: 6px 0 0 20px; }
+.legal-sec ul, .legal-sec ol { margin: 6px 0 0 20px; }
 .legal-sec li { margin-bottom: 10px; padding-left: 4px; }
 .legal-sec li strong { color: var(--text); }
 .legal-sec.lead { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-card); padding: 28px 30px; }
 .legal-sec.lead h2 { font-size: 22px; }
+.legal-body .faq details p { font-size: 16.5px; line-height: 1.75; color: rgba(245, 240, 232, .86); }
+.legal-sec .faq details:last-child { border-bottom: 0; }
 
 /* ---------- Data tables ---------- */
 .table-scroll { overflow-x: auto; margin: 6px 0 4px; }
@@ -310,7 +313,8 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 .price-table th, .price-table td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); }
 .price-table thead th { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: 0; }
 .price-table tbody tr:last-child td { border-bottom: 0; }
-.price-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; }
+.price-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 14px; }
+.price-table th:last-child, .price-table td:last-child { padding-right: 0; }
 .table-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
 /* ---------- Responsive ---------- */
@@ -325,7 +329,8 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
   .steps-line { grid-template-columns: 1fr; }
   .step-item + .step-item { border-left: 0; border-top: 1px solid var(--line); }
   .step-item .n { font-size: 48px; margin-bottom: 16px; }
-  .legal-wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+  .legal-wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 48px; }
+  .legal-body { min-width: 0; }
   .toc { display: none; }
   .gallery-arrow { display: none; }
 }
@@ -347,6 +352,20 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
   .waitlist-row { flex-direction: column; }
   .cta-panel { padding: 56px 20px 44px; border-radius: 26px; }
   .faq details p { padding-right: 0; }
+}
+@media (max-width: 640px) {
+  .price-table { min-width: 0; }
+  .price-table caption { display: block; width: 100%; }
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; }
+  .price-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .price-table tr:last-child { border-bottom: 0; }
+  .price-table td { border: 0; padding: 0; }
+  .price-table td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 600; }
+  .price-table td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .price-table td:nth-child(3) { grid-column: 1; grid-row: 3; color: var(--muted); font-size: 13px; }
+  .price-table td:nth-child(4) { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 16px; padding-right: 0; }
+  .price-table td:nth-child(5) { grid-column: 2; grid-row: 3; color: var(--muted); font-size: 13px; padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

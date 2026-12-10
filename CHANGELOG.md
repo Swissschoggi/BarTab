@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Website: removed a placeholder App Store link and `apple-itunes-app` meta pointing at `id0000000000`
 - Website: waitlist form calls the Supabase edge function directly, fixing signups that 404'd through `/api/waitlist`
+- Website: `/zurich` price table reflows on mobile, and the page no longer clips horizontally
+- Website: added a `<main>` landmark, underlined in-text links, and fixed the ToC highlight on the new pages
 - Website: `apple-app-site-association` bundle ID corrected to `com.bartap.ios` and served as `application/json`
 - Website: removed Vercel analytics snippets and `vercel.json`, which never applied on the Coolify host
 

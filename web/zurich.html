@@ -436,6 +436,21 @@
           toggle.setAttribute('aria-expanded', String(open));
         });
       }
+
+      // Highlight the section you are reading in the table of contents.
+      var toc = document.querySelectorAll('.toc a');
+      if (!toc.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      toc.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      toc[0].classList.add('active');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          toc.forEach(function (a) { a.classList.remove('active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('active');
+        });
+      }, { rootMargin: '-96px 0px -65% 0px' });
+      document.querySelectorAll('.legal-sec').forEach(function (s) { io.observe(s); });
     })();
   </script>
 
