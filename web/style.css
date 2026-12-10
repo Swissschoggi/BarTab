@@ -103,6 +103,10 @@ nav {
   margin-bottom: 24px; text-wrap: balance;
 }
 .hero .lede { color: var(--muted); font-size: 19px; max-width: 31em; margin-bottom: 34px; }
+.hero .kicker {
+  color: var(--rose); font-size: 13px; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* The receipt: the one memorable thing on the page */
@@ -214,6 +218,7 @@ section.container { padding-top: 88px; padding-bottom: 88px; }
 .founder p { font-family: var(--serif); font-size: clamp(22px, 3.2vw, 32px); line-height: 1.42; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .founder p + p { margin-top: 20px; font-size: clamp(18px, 2vw, 22px); color: rgba(245, 240, 232, .82); }
 .sign { margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); display: inline-block; min-width: 240px; }
+.founder-link { margin-top: 26px; font-size: 15px; }
 .sign .name { font-weight: 600; }
 .sign .role { color: var(--muted); font-size: 14px; }
 
@@ -241,6 +246,12 @@ section.container { padding-top: 88px; padding-bottom: 88px; }
 }
 .cta h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
 .cta p { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
+.cta .cta-note {
+  max-width: 470px; margin: -10px auto 0; padding: 14px 18px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2);
+  font-size: 14.5px; line-height: 1.6; color: var(--muted);
+}
+.cta .cta-note a { color: var(--gold); font-weight: 600; }
 .waitlist { max-width: 440px; margin: 28px auto 0; }
 .waitlist-row { display: flex; gap: 10px; }
 .waitlist input[type="email"] {
@@ -291,6 +302,16 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 .legal-sec li strong { color: var(--text); }
 .legal-sec.lead { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-card); padding: 28px 30px; }
 .legal-sec.lead h2 { font-size: 22px; }
+
+/* ---------- Data tables ---------- */
+.table-scroll { overflow-x: auto; margin: 6px 0 4px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.price-table caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 10px; }
+.price-table th, .price-table td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); }
+.price-table thead th { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: 0; }
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; }
+.table-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

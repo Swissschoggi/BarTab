@@ -1,6 +1,12 @@
+# BarTab — https://bartap.info
+# Search engines and AI crawlers are welcome. The canonical host is bartap.info
+# (without www); www requests are redirected to it.
+
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_vercel/
+Disallow: /cdn-cgi/
 
-Sitemap: https://www.bartap.info/sitemap.xml
+# Machine-readable summary for AI assistants: https://bartap.info/llms.txt
+Sitemap: https://bartap.info/sitemap.xml

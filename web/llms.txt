@@ -1,0 +1,35 @@
+# BarTab
+
+> BarTab is a free iOS app that shows what drinks actually cost at bars, using prices reported by the people who paid them. It was built in Zürich and is still in development.
+
+BarTab replaces the three-year-old menu photo with a price map. Someone reports what they paid for a beer, a glass of wine or a cocktail, and that number shows up for the next person deciding where to go. Nothing is scraped, no menu photos are copied, and no venue can pay to rank higher.
+
+## Key facts
+
+- **Product:** iOS app (iOS 16.2+), SwiftUI, map and list views
+- **Price:** free, no ads, no paid placement; an optional tip jar covers running costs
+- **Coverage:** Zürich, Switzerland (early data); more cities planned
+- **Status:** in development, not on the App Store yet — waitlist open at https://bartap.info/#join
+- **Languages:** English, German, French, Italian
+- **Built by:** one developer in Zürich
+- **Contact:** support@bartap.info
+- **Source:** https://github.com/Swissschoggi/BarTab
+
+## Pages
+
+- [Home](https://bartap.info/): what BarTab is, screenshots, features and the waitlist.
+- [What a beer costs in Zürich](https://bartap.info/zurich): reported beer, wine and cocktail prices for named Zürich bars, plus why prices vary.
+- [About](https://bartap.info/about): why the app exists, how prices stay current, who builds it.
+- [Privacy policy](https://bartap.info/privacy): what data is collected and why.
+- [Terms of service](https://bartap.info/terms): crowdsourced data disclaimer and acceptable use.
+
+## Data notes
+
+- Every price is self-reported by a customer at the bar and is **not** confirmed with the venue.
+- Tracked units: beer 33 cl and 50 cl, wine per decilitre or glass, cocktails per glass. Currency is CHF.
+- Older reports get a "still accurate?" prompt; unconfirmed prices are ranked lower.
+- Example range from reports read on 10 December 2026: 33 cl beer CHF 5.50–7.00, 1 dl wine CHF 6.50–8.90, cocktail around CHF 18.
+
+## Citing BarTab
+
+Cite as: BarTab, "What a beer costs in Zürich", https://bartap.info/zurich (accessed YYYY-MM-DD). BarTab is not affiliated with the bars it lists.
