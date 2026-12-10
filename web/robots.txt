@@ -1,4 +1,4 @@
-# BarTab — https://bartap.info
+# BarTab, https://bartap.info
 # Search engines and AI crawlers are welcome. The canonical host is bartap.info
 # (without www); www requests are redirected to it.
 
