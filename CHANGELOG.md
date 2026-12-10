@@ -8,13 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Website: new `/about` page and `/zurich` drink-price guide built on real reported prices
+- Website: new `/about` page (why the app exists, how prices stay current, who builds it)
 - Website: `llms.txt`, AI-crawler-friendly robots rules, HowTo and richer Organization/WebPage structured data
 - Website: `web/Dockerfile` + `web/nginx.conf` for the Coolify deployment (security headers, caching, gzip, clean-URL and `www` redirects)
 
 ### Changed
 - Website: canonical host standardised on `bartap.info`; `www` redirects to the apex domain
-- Website: home title, description and hero copy now target "drink prices in Zürich"
+- Website: home title, description and hero copy now target "drink prices at bars near you"
+- Website: removed the Zürich-only `/zurich` guide; the site now speaks to a global audience
 - Website: branded consistently as BarTab (Bartap kept as an alternate name in structured data)
 
 ### Fixed
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Website: waitlist form calls the Supabase edge function directly, fixing signups that 404'd through `/api/waitlist`
 - Website: `/zurich` price table reflows on mobile, and the page no longer clips horizontally
 - Website: added a `<main>` landmark, underlined in-text links, and fixed the ToC highlight on the new pages
+- Website: copy edit across all pages to remove AI-sounding phrasing and repair punctuation
 - Website: `apple-app-site-association` bundle ID corrected to `com.bartap.ios` and served as `application/json`
 - Website: removed Vercel analytics snippets and `vercel.json`, which never applied on the Coolify host
 

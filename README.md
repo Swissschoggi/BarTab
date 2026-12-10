@@ -13,7 +13,7 @@ Crowdsourced drink prices at bars, reported by people who were standing at the b
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138)
 ![Backend](https://img.shields.io/badge/backend-Supabase-3ECF8E)
 
-[**Website**](https://bartap.info) · [Zürich prices](https://bartap.info/zurich) · [About](https://bartap.info/about) · [Privacy](https://bartap.info/privacy) · [Terms](https://bartap.info/terms) · [Support](mailto:support@bartap.info)
+[**Website**](https://bartap.info) · [About](https://bartap.info/about) · [Privacy](https://bartap.info/privacy) · [Terms](https://bartap.info/terms) · [Support](mailto:support@bartap.info)
 
 </div>
 
@@ -29,7 +29,7 @@ Crowdsourced drink prices at bars, reported by people who were standing at the b
 
 ## About
 
-A pint in Zürich's Niederdorf can cost twice what it does two tram stops away, and you usually only find out when the bill arrives. BarTab is an iOS app where people report what they actually paid, so you can check before you order.
+The same pint can cost twice as much two streets apart, and you usually only find out when the bill arrives. BarTab is an iOS app where people report what they actually paid, so you can check before you order.
 
 Every price on the map was reported by someone who paid it. Nothing is scraped and nothing comes from old menu photos. The app is free, has no ads, and bars can't pay to rank higher.
 
