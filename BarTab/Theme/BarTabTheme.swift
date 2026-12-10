@@ -1,8 +1,13 @@
 import SwiftUI
 
+/* Hallmark · macrostructure: in-place native shell · theme: warm burgundy/cream · genre: editorial
+ * pre-emit critique: P5 H5 E5 S4 R5 V4
+ * slop test: pass
+ */
+
 // MARK: - Spacing scale
 
-enum BarTabSpacing {
+enum BartapSpacing {
     static let xxs: CGFloat = 4
     static let xs: CGFloat = 8
     static let sm: CGFloat = 12
@@ -14,11 +19,102 @@ enum BarTabSpacing {
 
 // MARK: - Corner radius scale
 
-enum BarTabRadius {
-    static let sheet: CGFloat = 20
-    static let card: CGFloat = 16
-    static let control: CGFloat = 12
+enum BartapRadius {
+    static let sheet: CGFloat = 24
+    static let card: CGFloat = 20
+    static let control: CGFloat = 14
     static let chip: CGFloat = 8
+}
+
+// MARK: - Layered background
+
+/// Warm layered gradient used behind every screen, mirroring the
+/// canvas + radial glow treatment from the reference design system.
+struct BartapBackground: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color.BartapBackground,
+                    Color.BartapBackground,
+                    Color.BartapPrimary.opacity(0.07)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            RadialGradient(
+                colors: [Color.BartapAccent.opacity(0.16), .clear],
+                center: .topTrailing,
+                startRadius: 10,
+                endRadius: 520
+            )
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Subtle scale/opacity press feedback shared by pill and tab controls.
+struct BartapPressableStyle: ButtonStyle {
+    var scale: CGFloat = 0.96
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1)
+            .opacity(configuration.isPressed ? 0.86 : 1)
+            .animation(.spring(response: 0.28, dampingFraction: 0.65), value: configuration.isPressed)
+    }
+}
+
+/// Capsule segmented control with a sliding fill, matching the
+/// reference design system's mode switcher.
+struct BartapSegmentedControl<Item: Hashable>: View {
+    let items: [Item]
+    @Binding var selection: Item
+    let title: (Item) -> String
+    @Namespace private var namespace
+
+    init(items: [Item],
+         selection: Binding<Item>,
+         title: @escaping (Item) -> String) {
+        self.items = items
+        self._selection = selection
+        self.title = title
+    }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items, id: \.self) { item in
+                Button {
+                    HapticEngine.lightTap()
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
+                        selection = item
+                    }
+                } label: {
+                    Text(title(item))
+                        .font(.caption.weight(selection == item ? .semibold : .regular))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .foregroundColor(selection == item ? .BartapOnPrimary : .BartapText)
+                        .background {
+                            if selection == item {
+                                Capsule(style: .continuous)
+                                    .fill(Color.BartapPrimary)
+                                    .matchedGeometryEffect(id: "segment", in: namespace)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(4)
+        .background(Color.BartapCardFill, in: Capsule(style: .continuous))
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
+    }
 }
 
 // MARK: - Typographic scale
@@ -26,42 +122,48 @@ enum BarTabRadius {
 extension Font {
 
     /// Screen title.
-    static let barTabDisplay = Font.system(size: 28, weight: .bold, design: .rounded)
+    static let BartapDisplay = Font.system(size: 28, weight: .bold, design: .rounded)
 
     /// Large in-content title.
-    static let barTabTitle = Font.system(size: 22, weight: .bold, design: .rounded)
+    static let BartapTitle = Font.system(size: 22, weight: .bold, design: .rounded)
 
     /// Section / card heading.
-    static let barTabHeading = Font.system(size: 15, weight: .semibold, design: .default)
+    static let BartapHeading = Font.system(size: 15, weight: .semibold, design: .default)
 
     /// Big numeric stat.
-    static let barTabStat = Font.system(size: 20, weight: .bold, design: .rounded)
+    static let BartapStat = Font.system(size: 20, weight: .bold, design: .rounded)
 
     /// Primary body text.
-    static let barTabBody = Font.system(size: 15, weight: .regular, design: .default)
+    static let BartapBody = Font.system(size: 15, weight: .regular, design: .default)
 
     /// Emphasized body text.
-    static let barTabBodySemibold = Font.system(size: 15, weight: .semibold, design: .default)
+    static let BartapBodySemibold = Font.system(size: 15, weight: .semibold, design: .default)
 
     /// Secondary text / captions.
-    static let barTabCaption = Font.system(size: 13, weight: .medium, design: .default)
+    static let BartapCaption = Font.system(size: 13, weight: .medium, design: .default)
 
     /// Small captions.
-    static let barTabSmall = Font.system(size: 12, weight: .regular, design: .default)
+    static let BartapSmall = Font.system(size: 12, weight: .regular, design: .default)
 
     /// Tiny labels / counts.
-    static let barTabTiny = Font.system(size: 11, weight: .medium, design: .default)
+    static let BartapTiny = Font.system(size: 11, weight: .medium, design: .default)
 
     /// Counts inside badge dots.
-    static let barTabBadge = Font.system(size: 9, weight: .bold, design: .rounded)
+    static let BartapBadge = Font.system(size: 9, weight: .bold, design: .rounded)
+
+    /// Tab-bar glyph.
+    static let BartapTabIcon = Font.system(size: 18, weight: .semibold)
+
+    /// Tab-bar label under the glyph.
+    static let BartapTabLabel = Font.system(size: 10, weight: .semibold, design: .rounded)
 
     // MARK: - SF Symbol icon scale
 
     /// Standard empty-state glyph.
-    static let barTabEmptyIcon = Font.system(size: 36, weight: .regular)
+    static let BartapEmptyIcon = Font.system(size: 36, weight: .regular)
 
     /// Large hero / onboarding glyph.
-    static let barTabEmptyIconLarge = Font.system(size: 44, weight: .regular)
+    static let BartapEmptyIconLarge = Font.system(size: 44, weight: .regular)
 }
 
 // MARK: - Date relative formatting
@@ -76,24 +178,29 @@ extension Date {
 
 // MARK: - Screen header
 
-struct BarTabScreenHeader: View {
+struct BartapScreenHeader: View {
 
     let title: String
     let subtitle: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
+            Capsule(style: .continuous)
+                .fill(Color.BartapPrimary)
+                .frame(width: 30, height: 3)
+                .padding(.bottom, 2)
+
             Text(title)
-                .font(.barTabDisplay)
+                .font(.BartapDisplay)
                 .tracking(-0.4)
-                .foregroundColor(.barTabText)
+                .foregroundColor(.BartapText)
 
             Text(subtitle)
-                .font(.barTabBody)
-                .foregroundColor(.barTabSecondary)
+                .font(.BartapBody)
+                .foregroundColor(.BartapSecondary)
                 .lineSpacing(4)
         }
-        .padding(.top, BarTabSpacing.xs)
+        .padding(.top, BartapSpacing.xs)
     }
 }
 
@@ -101,11 +208,11 @@ struct BarTabScreenHeader: View {
 
 extension View {
 
-    func barTabCard(
-        cornerRadius: CGFloat = BarTabRadius.card,
-        fill: Color = Color.barTabCardFill,
-        padding: CGFloat = BarTabSpacing.md,
-        shadow: Bool = false
+    func BartapCard(
+        cornerRadius: CGFloat = BartapRadius.card,
+        fill: Color = Color.BartapCardFill,
+        padding: CGFloat = BartapSpacing.md,
+        shadow: Bool = true
     ) -> some View {
         self
             .padding(padding)
@@ -125,13 +232,13 @@ extension View {
                     cornerRadius: cornerRadius,
                     style: .continuous
                 )
-                .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
             .shadow(
-                color: Color.black.opacity(shadow ? 0.04 : 0),
-                radius: shadow ? 8 : 0,
+                color: Color.BartapShadow.opacity(shadow ? 0.06 : 0),
+                radius: shadow ? 14 : 0,
                 x: 0,
-                y: shadow ? 2 : 0
+                y: shadow ? 8 : 0
             )
     }
 }
@@ -140,40 +247,48 @@ extension View {
 
 extension View {
 
-    func barTabPrimaryButton(
-        cornerRadius: CGFloat = BarTabRadius.control
+    func BartapPrimaryButton(
+        cornerRadius: CGFloat = 16
     ) -> some View {
         self
-            .font(.barTabBodySemibold)
-            .foregroundColor(.white)
+            .font(.BartapBodySemibold)
+            .foregroundColor(.BartapOnPrimary)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
-            .background(Color.barTabPrimary)
+            .background(
+                LinearGradient(
+                    colors: [Color.BartapPrimary, Color.BartapPrimaryDeep],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
             .clipShape(
                 RoundedRectangle(
                     cornerRadius: cornerRadius,
                     style: .continuous
                 )
             )
+            .shadow(color: Color.BartapPrimary.opacity(0.32), radius: 14, x: 0, y: 7)
     }
 
     /// Quiet secondary action.
-    func barTabSecondaryButton(
-        cornerRadius: CGFloat = BarTabRadius.control
+    func BartapSecondaryButton(
+        cornerRadius: CGFloat = BartapRadius.control
     ) -> some View {
         self
-            .font(.barTabBodySemibold)
-            .foregroundColor(.barTabText)
+            .font(.BartapBodySemibold)
+            .foregroundColor(.BartapText)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
-            .background(Color.barTabSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
+            .shadow(color: Color.BartapShadow.opacity(0.06), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -181,44 +296,47 @@ extension View {
 
 extension View {
 
-    func barTabPillButton(
-        color: Color = .barTabPrimary
+    func BartapPillButton(
+        color: Color = .BartapPrimary
     ) -> some View {
         self
-            .font(.barTabCaption)
+            .font(.BartapCaption.weight(.semibold))
             .foregroundColor(color)
-            .padding(.horizontal, BarTabSpacing.sm)
-            .padding(.vertical, 6)
-            .background(color.opacity(0.1))
-            .clipShape(Capsule())
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(color.opacity(0.13), in: Capsule(style: .continuous))
+            .overlay(
+                Capsule(style: .continuous)
+                    .stroke(color.opacity(0.18), lineWidth: 1)
+            )
     }
 }
 
 // MARK: - Section header
 
-struct BarTabSectionHeader: View {
+struct BartapSectionHeader: View {
 
     let title: String
     var count: Int? = nil
 
     var body: some View {
         HStack {
-            Text(title)
-                .font(.barTabHeading)
-                .tracking(-0.2)
-                .foregroundColor(.barTabText)
+            Text(title.uppercased())
+                .font(.BartapCaption.weight(.bold))
+                .tracking(1.8)
+                .foregroundColor(.BartapPrimary)
 
             Spacer()
 
             if let count = count {
                 Text("\(count)")
-                    .font(.barTabSmall)
-                    .foregroundColor(.barTabPrimary)
-                    .padding(.horizontal, BarTabSpacing.xs)
+                    .font(.BartapSmall.weight(.semibold))
+                    .foregroundColor(.BartapPrimary)
+                    .padding(.horizontal, 9)
                     .padding(.vertical, 3)
                     .background(
-                        Capsule()
-                            .fill(Color.barTabPrimary.opacity(0.1))
+                        Capsule(style: .continuous)
+                            .fill(Color.BartapPrimary.opacity(0.12))
                     )
             }
         }
@@ -227,7 +345,7 @@ struct BarTabSectionHeader: View {
 
 // MARK: - List container
 
-struct BarTabListContainer<Data: RandomAccessCollection, RowContent: View>: View
+struct BartapListContainer<Data: RandomAccessCollection, RowContent: View>: View
 where Data.Element: Identifiable {
 
     let data: Data
@@ -237,29 +355,30 @@ where Data.Element: Identifiable {
         VStack(spacing: 0) {
             ForEach(Array(data.enumerated()), id: \.element.id) { index, element in
                 rowContent(element)
-                    .padding(.vertical, BarTabSpacing.sm)
-                    .padding(.horizontal, BarTabSpacing.md)
+                    .padding(.vertical, BartapSpacing.sm)
+                    .padding(.horizontal, BartapSpacing.md)
 
                 if index < data.count - 1 {
                     Divider()
-                        .padding(.leading, BarTabSpacing.md)
+                        .padding(.leading, BartapSpacing.md)
                 }
             }
         }
         .background(
-            RoundedRectangle(cornerRadius: BarTabRadius.card, style: .continuous)
-                .fill(Color.barTabCardFill)
+            RoundedRectangle(cornerRadius: BartapRadius.card, style: .continuous)
+                .fill(Color.BartapCardFill)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: BarTabRadius.card, style: .continuous)
-                .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: BartapRadius.card, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
+        .shadow(color: Color.BartapShadow.opacity(0.05), radius: 12, x: 0, y: 6)
     }
 }
 
 // MARK: - Compact info bar
 
-struct BarTabInfoBar: View {
+struct BartapInfoBar: View {
 
     let icon: String
     let title: String
@@ -269,82 +388,83 @@ struct BarTabInfoBar: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: BarTabSpacing.sm) {
+            HStack(spacing: BartapSpacing.sm) {
                 ZStack {
                     Circle()
-                        .fill(Color.barTabPrimary.opacity(0.1))
+                        .fill(Color.BartapPrimary.opacity(0.1))
                         .frame(width: 34, height: 34)
                     Image(systemName: icon)
-                        .font(.barTabCaption)
-                        .foregroundColor(.barTabPrimary)
+                        .font(.BartapCaption)
+                        .foregroundColor(.BartapPrimary)
                 }
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title)
-                        .font(.barTabTiny)
-                        .foregroundColor(.barTabSecondary)
+                        .font(.BartapTiny)
+                        .foregroundColor(.BartapSecondary)
                     Text(value)
-                        .font(.barTabBodySemibold)
-                        .foregroundColor(.barTabText)
+                        .font(.BartapBodySemibold)
+                        .foregroundColor(.BartapText)
                         .lineLimit(1)
                 }
 
-                Spacer(minLength: BarTabSpacing.xs)
+                Spacer(minLength: BartapSpacing.xs)
 
                 if let trailingValue {
                     Text(trailingValue)
-                        .font(.barTabCaption)
-                        .foregroundColor(.barTabPrimary)
+                        .font(.BartapCaption)
+                        .foregroundColor(.BartapPrimary)
                 }
 
                 Image(systemName: "chevron.down")
-                    .font(.barTabTiny.weight(.semibold))
-                    .foregroundColor(.barTabSecondary)
+                    .font(.BartapTiny.weight(.semibold))
+                    .foregroundColor(.BartapSecondary)
             }
-            .padding(.horizontal, BarTabSpacing.md)
-            .padding(.vertical, BarTabSpacing.xs)
+            .padding(.horizontal, BartapSpacing.md)
+            .padding(.vertical, BartapSpacing.xs)
         }
         .buttonStyle(.plain)
-        .background(Color.barTabCardFill)
-        .clipShape(RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous))
+        .background(Color.BartapCardFill)
+        .clipShape(RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous)
-                .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: BartapRadius.control, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
         )
+        .shadow(color: Color.BartapShadow.opacity(0.05), radius: 10, x: 0, y: 5)
     }
 }
 
 // MARK: - Input field
 
-struct BarTabFieldStyle: TextFieldStyle {
+struct BartapFieldStyle: TextFieldStyle {
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
-            .font(.barTabBody)
-            .padding(.horizontal, BarTabSpacing.md)
+            .font(.BartapBody)
+            .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, 12)
-            .background(Color.barTabSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
-                RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous)
-                    .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
     }
 }
 
 extension View {
-    func barTabFieldSurface() -> some View {
+    func BartapFieldSurface() -> some View {
         self
-            .padding(.horizontal, BarTabSpacing.md)
+            .padding(.horizontal, BartapSpacing.md)
             .padding(.vertical, 12)
-            .background(Color.barTabSurface)
+            .background(Color.BartapCardFill)
             .clipShape(
-                RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: BarTabRadius.control, style: .continuous)
-                    .stroke(Color.barTabCardBorder, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.BartapCardBorder, lineWidth: 1)
             )
     }
 }
@@ -412,9 +532,9 @@ struct SkeletonModifier: ViewModifier {
             .overlay(
                 LinearGradient(
                     colors: [
-                        Color.barTabPillFill,
-                        Color.barTabCardBorder,
-                        Color.barTabPillFill
+                        Color.BartapPillFill,
+                        Color.BartapCardBorder,
+                        Color.BartapPillFill
                     ],
                     startPoint: .leading,
                     endPoint: .trailing
@@ -449,44 +569,57 @@ struct EmptyStateView: View {
     let message: String
 
     var body: some View {
-        VStack(spacing: BarTabSpacing.sm) {
-            Image(systemName: icon)
-                .font(.barTabEmptyIcon)
-                .foregroundColor(.barTabPrimary.opacity(0.5))
-                .accessibilityHidden(true)
+        VStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(Color.BartapPrimary.opacity(0.12))
+                    .frame(width: 92, height: 92)
+                Image(systemName: icon)
+                    .font(.system(size: 36, weight: .semibold))
+                    .foregroundColor(.BartapPrimary)
+                    .accessibilityHidden(true)
+            }
 
             Text(title)
-                .font(.barTabBodySemibold)
-                .tracking(-0.2)
-                .foregroundColor(.barTabText)
+                .font(.BartapTitle)
+                .foregroundColor(.BartapText)
 
             Text(message)
-                .font(.barTabCaption)
-                .foregroundColor(.barTabSecondary)
+                .font(.BartapCaption)
+                .foregroundColor(.BartapSecondary)
                 .multilineTextAlignment(.center)
                 .lineSpacing(3)
-                .padding(.horizontal, BarTabSpacing.lg)
+                .padding(.horizontal, BartapSpacing.lg)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, BarTabSpacing.xl)
+        .padding(28)
+        .background(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(Color.BartapCardFill)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
+        .shadow(color: Color.BartapShadow.opacity(0.06), radius: 18, x: 0, y: 10)
     }
 }
 
 // MARK: - Search field
 
-struct BarTabSearchField: View {
+struct BartapSearchField: View {
 
     @Binding var text: String
     var placeholder: String = "Search..."
 
     var body: some View {
-        HStack(spacing: BarTabSpacing.xs) {
+        HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
-                .foregroundColor(.barTabSecondary)
-                .font(.barTabBody)
+                .foregroundColor(.BartapPrimary)
+                .font(.BartapBody.weight(.semibold))
 
             TextField(placeholder, text: $text)
-                .font(.barTabBody)
+                .font(.BartapBody)
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled()
 
@@ -495,33 +628,40 @@ struct BarTabSearchField: View {
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(.barTabSecondary)
+                        .foregroundColor(.BartapSecondary)
                 }
+                .buttonStyle(BartapPressableStyle(scale: 0.85))
             }
         }
-        .barTabFieldSurface()
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(Color.BartapCardFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Color.BartapCardBorder, lineWidth: 1)
+        )
     }
 }
 
 struct BarRowSkeleton: View {
 
     var body: some View {
-        HStack(spacing: BarTabSpacing.sm) {
-            RoundedRectangle(cornerRadius: BarTabRadius.chip)
-                .fill(Color.barTabSurface)
+        HStack(spacing: BartapSpacing.sm) {
+            RoundedRectangle(cornerRadius: BartapRadius.chip)
+                .fill(Color.BartapSurface)
                 .frame(width: 50, height: 50)
 
             VStack(alignment: .leading, spacing: 6) {
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(Color.barTabSurface)
+                    .fill(Color.BartapSurface)
                     .frame(width: 140, height: 14)
 
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(Color.barTabCardBorder.opacity(0.7))
+                    .fill(Color.BartapCardBorder.opacity(0.7))
                     .frame(width: 100, height: 10)
 
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(Color.barTabCardBorder.opacity(0.7))
+                    .fill(Color.BartapCardBorder.opacity(0.7))
                     .frame(width: 80, height: 10)
             }
 

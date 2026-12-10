@@ -3,8 +3,11 @@
     "apps": [],
     "details": [
       {
-        "appID": "LUHP6G9833.com.bartap.app",
-        "paths": ["/bar/*", "/group/*"]
+        "appID": "LUHP6G9833.com.bartap.ios",
+        "paths": [
+          "/bar/*",
+          "/group/*"
+        ]
       }
     ]
   }

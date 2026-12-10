@@ -112,6 +112,33 @@
 		BRTA0002A00000000000000E /* DrinkComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA0002A00000000000000D /* DrinkComparisonView.swift */; };
 		BRTA0002A000000000000010 /* FollowingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA0002A000000000000011 /* FollowingListView.swift */; };
 		D89F6316A443377571D44C4B /* UserAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FAAFB5B7BF0B34FEE99FD9B /* UserAvatarView.swift */; };
+		BRTA5C000000000000000001 /* SupabaseClient+Bars.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000001 /* SupabaseClient+Bars.swift */; };
+		BRTA5C000000000000000002 /* SupabaseClient+Prices.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000002 /* SupabaseClient+Prices.swift */; };
+		BRTA5C000000000000000003 /* SupabaseClient+CheckIns.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000003 /* SupabaseClient+CheckIns.swift */; };
+		BRTA5C000000000000000004 /* SupabaseClient+LiveLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000004 /* SupabaseClient+LiveLocation.swift */; };
+		BRTA5C000000000000000005 /* SupabaseClient+Ratings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000005 /* SupabaseClient+Ratings.swift */; };
+		BRTA5C000000000000000006 /* SupabaseClient+Brands.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000006 /* SupabaseClient+Brands.swift */; };
+		BRTA5C000000000000000007 /* SupabaseClient+Moderation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000007 /* SupabaseClient+Moderation.swift */; };
+		BRTA5C000000000000000008 /* SupabaseClient+Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000008 /* SupabaseClient+Profiles.swift */; };
+		BRTA5C000000000000000009 /* SupabaseClient+Follows.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000009 /* SupabaseClient+Follows.swift */; };
+		BRTA5C000000000000000010 /* SupabaseClient+Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000010 /* SupabaseClient+Activity.swift */; };
+		BRTA5C000000000000000011 /* SupabaseClient+Groups.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000011 /* SupabaseClient+Groups.swift */; };
+		BRTA5C000000000000000012 /* SupabaseClient+Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000012 /* SupabaseClient+Alerts.swift */; };
+		BRTA5C000000000000000013 /* SupabaseClient+Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000013 /* SupabaseClient+Account.swift */; };
+		BRTA5C000000000000000014 /* SupabaseClient+Attributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000014 /* SupabaseClient+Attributes.swift */; };
+		BRTA5C000000000000000015 /* BarRepository+Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000015 /* BarRepository+Favorites.swift */; };
+		BRTA5C000000000000000016 /* BarRepository+Fetching.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000016 /* BarRepository+Fetching.swift */; };
+		BRTA5C000000000000000017 /* BarRepository+Bars.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000017 /* BarRepository+Bars.swift */; };
+		BRTA5C000000000000000018 /* BarRepository+Prices.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000018 /* BarRepository+Prices.swift */; };
+		BRTA5C000000000000000019 /* BarRepository+PriceLevels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000019 /* BarRepository+PriceLevels.swift */; };
+		BRTA5C000000000000000020 /* BarRepository+Ratings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000020 /* BarRepository+Ratings.swift */; };
+		BRTA5C000000000000000021 /* BarRepository+Brands.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000021 /* BarRepository+Brands.swift */; };
+		BRTA5C000000000000000022 /* BarRepository+Reports.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000022 /* BarRepository+Reports.swift */; };
+		BRTA5C000000000000000023 /* BarRepository+Verification.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000023 /* BarRepository+Verification.swift */; };
+		BRTA5C000000000000000024 /* BarRepository+CheckIns.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000024 /* BarRepository+CheckIns.swift */; };
+		BRTA5C000000000000000025 /* BarRepository+Passport.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000025 /* BarRepository+Passport.swift */; };
+		BRTA5C000000000000000026 /* BarRepository+Attributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000026 /* BarRepository+Attributes.swift */; };
+		BRTA5C000000000000000027 /* BarRepository+Badges.swift in Sources */ = {isa = PBXBuildFile; fileRef = BRTA5B000000000000000027 /* BarRepository+Badges.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -120,14 +147,14 @@
 			containerPortal = AE78395B3034F16A00F1555E /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = AE7839623034F16A00F1555E;
-			remoteInfo = BarTab;
+			remoteInfo = Bartap;
 		};
 		AE78397E3034F16B00F1555E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AE78395B3034F16A00F1555E /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = AE7839623034F16A00F1555E;
-			remoteInfo = BarTab;
+			remoteInfo = Bartap;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -137,13 +164,13 @@
 		AE52284930487D6F00B25ECF /* BarHopView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarHopView.swift; sourceTree = "<group>"; };
 		AE52284A30487D6F00B25ECF /* AllAttributesSheet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AllAttributesSheet.swift; sourceTree = "<group>"; };
 		AE52284B30487D6F00B25ECF /* AttributeDetailSheet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AttributeDetailSheet.swift; sourceTree = "<group>"; };
-		AE7839633034F16A00F1555E /* BarTab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BarTab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE7839633034F16A00F1555E /* Bartap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bartap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7839663034F16A00F1555E /* BarTabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarTabApp.swift; sourceTree = "<group>"; };
 		AE78396A3034F16B00F1555E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AE78396D3034F16B00F1555E /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		AE7839733034F16B00F1555E /* BarTabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BarTabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE7839733034F16B00F1555E /* BartapTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BartapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7839773034F16B00F1555E /* BarTabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarTabTests.swift; sourceTree = "<group>"; };
-		AE78397D3034F16B00F1555E /* BarTabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BarTabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE78397D3034F16B00F1555E /* BartapUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BartapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7839813034F16B00F1555E /* BarTabUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarTabUITests.swift; sourceTree = "<group>"; };
 		AE7839833034F16B00F1555E /* BarTabUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarTabUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		AE7839963034F4E700F1555E /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -242,6 +269,33 @@
 		BRTA0002A00000000000000D /* DrinkComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkComparisonView.swift; sourceTree = "<group>"; };
 		BRTA0002A000000000000011 /* FollowingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowingListView.swift; sourceTree = "<group>"; };
 		BRTA999999999999000000000001 /* BarAttribute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarAttribute.swift; sourceTree = "<group>"; };
+		BRTA5B000000000000000001 /* SupabaseClient+Bars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Bars.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000002 /* SupabaseClient+Prices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Prices.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000003 /* SupabaseClient+CheckIns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+CheckIns.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000004 /* SupabaseClient+LiveLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+LiveLocation.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000005 /* SupabaseClient+Ratings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Ratings.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000006 /* SupabaseClient+Brands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Brands.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000007 /* SupabaseClient+Moderation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Moderation.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000008 /* SupabaseClient+Profiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Profiles.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000009 /* SupabaseClient+Follows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Follows.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000010 /* SupabaseClient+Activity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Activity.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000011 /* SupabaseClient+Groups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Groups.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000012 /* SupabaseClient+Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Alerts.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000013 /* SupabaseClient+Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Account.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000014 /* SupabaseClient+Attributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient+Attributes.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000015 /* BarRepository+Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Favorites.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000016 /* BarRepository+Fetching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Fetching.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000017 /* BarRepository+Bars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Bars.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000018 /* BarRepository+Prices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Prices.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000019 /* BarRepository+PriceLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+PriceLevels.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000020 /* BarRepository+Ratings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Ratings.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000021 /* BarRepository+Brands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Brands.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000022 /* BarRepository+Reports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Reports.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000023 /* BarRepository+Verification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Verification.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000024 /* BarRepository+CheckIns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+CheckIns.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000025 /* BarRepository+Passport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Passport.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000026 /* BarRepository+Attributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Attributes.swift"; sourceTree = "<group>"; };
+		BRTA5B000000000000000027 /* BarRepository+Badges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarRepository+Badges.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -273,9 +327,9 @@
 			isa = PBXGroup;
 			children = (
 				AE7839963034F4E700F1555E /* README.md */,
-				AE7839653034F16A00F1555E /* BarTab */,
-				AE7839763034F16B00F1555E /* BarTabTests */,
-				AE7839803034F16B00F1555E /* BarTabUITests */,
+				AE7839653034F16A00F1555E /* Bartap */,
+				AE7839763034F16B00F1555E /* BartapTests */,
+				AE7839803034F16B00F1555E /* BartapUITests */,
 				AE7839643034F16A00F1555E /* Products */,
 				AE7959153035E879005EE91A /* Frameworks */,
 			);
@@ -284,14 +338,14 @@
 		AE7839643034F16A00F1555E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AE7839633034F16A00F1555E /* BarTab.app */,
-				AE7839733034F16B00F1555E /* BarTabTests.xctest */,
-				AE78397D3034F16B00F1555E /* BarTabUITests.xctest */,
+				AE7839633034F16A00F1555E /* Bartap.app */,
+				AE7839733034F16B00F1555E /* BartapTests.xctest */,
+				AE78397D3034F16B00F1555E /* BartapUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		AE7839653034F16A00F1555E /* BarTab */ = {
+		AE7839653034F16A00F1555E /* Bartap */ = {
 			isa = PBXGroup;
 			children = (
 				AEA1BD6E3035ECE500DE059C /* DTOs */,
@@ -318,7 +372,7 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		AE7839763034F16B00F1555E /* BarTabTests */ = {
+		AE7839763034F16B00F1555E /* BartapTests */ = {
 			isa = PBXGroup;
 			children = (
 				AE7839773034F16B00F1555E /* BarTabTests.swift */,
@@ -326,7 +380,7 @@
 			path = BarTabTests;
 			sourceTree = "<group>";
 		};
-		AE7839803034F16B00F1555E /* BarTabUITests */ = {
+		AE7839803034F16B00F1555E /* BartapUITests */ = {
 			isa = PBXGroup;
 			children = (
 				AE7839813034F16B00F1555E /* BarTabUITests.swift */,
@@ -406,6 +460,19 @@
 			children = (
 				AEF036213034FC6100BDA1CC /* LocationService.swift */,
 				AEF0363A3035140B00BDA1CC /* BarRepository.swift */,
+				BRTA5B000000000000000015 /* BarRepository+Favorites.swift */,
+				BRTA5B000000000000000016 /* BarRepository+Fetching.swift */,
+				BRTA5B000000000000000017 /* BarRepository+Bars.swift */,
+				BRTA5B000000000000000018 /* BarRepository+Prices.swift */,
+				BRTA5B000000000000000019 /* BarRepository+PriceLevels.swift */,
+				BRTA5B000000000000000020 /* BarRepository+Ratings.swift */,
+				BRTA5B000000000000000021 /* BarRepository+Brands.swift */,
+				BRTA5B000000000000000022 /* BarRepository+Reports.swift */,
+				BRTA5B000000000000000023 /* BarRepository+Verification.swift */,
+				BRTA5B000000000000000024 /* BarRepository+CheckIns.swift */,
+				BRTA5B000000000000000025 /* BarRepository+Passport.swift */,
+				BRTA5B000000000000000026 /* BarRepository+Attributes.swift */,
+				BRTA5B000000000000000027 /* BarRepository+Badges.swift */,
 				AEF0363E303515D400BDA1CC /* UserSession.swift */,
 				AEF0364A3035260A00BDA1CC /* DistanceService.swift */,
 				AEF036503035B9EE00BDA1CC /* PlaceSearchService.swift */,
@@ -444,6 +511,20 @@
 				AEF036633035E10000BDA1CC /* ContentReport.swift */,
 				BRTA00013060000100000002 /* BarRating.swift */,
 				AEA1BD713035ED1C00DE059C /* SupbabaseClient.swift */,
+				BRTA5B000000000000000001 /* SupabaseClient+Bars.swift */,
+				BRTA5B000000000000000002 /* SupabaseClient+Prices.swift */,
+				BRTA5B000000000000000003 /* SupabaseClient+CheckIns.swift */,
+				BRTA5B000000000000000004 /* SupabaseClient+LiveLocation.swift */,
+				BRTA5B000000000000000005 /* SupabaseClient+Ratings.swift */,
+				BRTA5B000000000000000006 /* SupabaseClient+Brands.swift */,
+				BRTA5B000000000000000007 /* SupabaseClient+Moderation.swift */,
+				BRTA5B000000000000000008 /* SupabaseClient+Profiles.swift */,
+				BRTA5B000000000000000009 /* SupabaseClient+Follows.swift */,
+				BRTA5B000000000000000010 /* SupabaseClient+Activity.swift */,
+				BRTA5B000000000000000011 /* SupabaseClient+Groups.swift */,
+				BRTA5B000000000000000012 /* SupabaseClient+Alerts.swift */,
+				BRTA5B000000000000000013 /* SupabaseClient+Account.swift */,
+				BRTA5B000000000000000014 /* SupabaseClient+Attributes.swift */,
 				BRTA0001306000010000000C /* BrandRequest.swift */,
 				BRTA00013060000100000010 /* AmbienceStyle.swift */,
 				BRTA0001306000010000002A /* Currency.swift */,
@@ -484,9 +565,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AE7839623034F16A00F1555E /* BarTab */ = {
+		AE7839623034F16A00F1555E /* Bartap */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AE7839873034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTab" */;
+			buildConfigurationList = AE7839873034F16B00F1555E /* Build configuration list for PBXNativeTarget "Bartap" */;
 			buildPhases = (
 				AE78395F3034F16A00F1555E /* Sources */,
 				AE7839603034F16A00F1555E /* Frameworks */,
@@ -496,14 +577,14 @@
 			);
 			dependencies = (
 			);
-			name = BarTab;
-			productName = BarTab;
-			productReference = AE7839633034F16A00F1555E /* BarTab.app */;
+			name = Bartap;
+			productName = Bartap;
+			productReference = AE7839633034F16A00F1555E /* Bartap.app */;
 			productType = "com.apple.product-type.application";
 		};
-		AE7839723034F16B00F1555E /* BarTabTests */ = {
+		AE7839723034F16B00F1555E /* BartapTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AE78398A3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTabTests" */;
+			buildConfigurationList = AE78398A3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BartapTests" */;
 			buildPhases = (
 				AE78396F3034F16B00F1555E /* Sources */,
 				AE7839703034F16B00F1555E /* Frameworks */,
@@ -514,14 +595,14 @@
 			dependencies = (
 				AE7839753034F16B00F1555E /* PBXTargetDependency */,
 			);
-			name = BarTabTests;
-			productName = BarTabTests;
-			productReference = AE7839733034F16B00F1555E /* BarTabTests.xctest */;
+			name = BartapTests;
+			productName = BartapTests;
+			productReference = AE7839733034F16B00F1555E /* BartapTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		AE78397C3034F16B00F1555E /* BarTabUITests */ = {
+		AE78397C3034F16B00F1555E /* BartapUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AE78398D3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTabUITests" */;
+			buildConfigurationList = AE78398D3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BartapUITests" */;
 			buildPhases = (
 				AE7839793034F16B00F1555E /* Sources */,
 				AE78397A3034F16B00F1555E /* Frameworks */,
@@ -532,9 +613,9 @@
 			dependencies = (
 				AE78397F3034F16B00F1555E /* PBXTargetDependency */,
 			);
-			name = BarTabUITests;
-			productName = BarTabUITests;
-			productReference = AE78397D3034F16B00F1555E /* BarTabUITests.xctest */;
+			name = BartapUITests;
+			productName = BartapUITests;
+			productReference = AE78397D3034F16B00F1555E /* BartapUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -560,7 +641,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AE78395E3034F16A00F1555E /* Build configuration list for PBXProject "BarTab" */;
+			buildConfigurationList = AE78395E3034F16A00F1555E /* Build configuration list for PBXProject "Bartap" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -578,9 +659,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AE7839623034F16A00F1555E /* BarTab */,
-				AE7839723034F16B00F1555E /* BarTabTests */,
-				AE78397C3034F16B00F1555E /* BarTabUITests */,
+				AE7839623034F16A00F1555E /* Bartap */,
+				AE7839723034F16B00F1555E /* BartapTests */,
+				AE78397C3034F16B00F1555E /* BartapUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -652,6 +733,33 @@
 				AEF0363330350F0000BDA1CC /* Drink.swift in Sources */,
 				AEF0362A303509E500BDA1CC /* MockBar.swift in Sources */,
 				AEF0363B3035140B00BDA1CC /* BarRepository.swift in Sources */,
+				BRTA5C000000000000000001 /* SupabaseClient+Bars.swift in Sources */,
+				BRTA5C000000000000000002 /* SupabaseClient+Prices.swift in Sources */,
+				BRTA5C000000000000000003 /* SupabaseClient+CheckIns.swift in Sources */,
+				BRTA5C000000000000000004 /* SupabaseClient+LiveLocation.swift in Sources */,
+				BRTA5C000000000000000005 /* SupabaseClient+Ratings.swift in Sources */,
+				BRTA5C000000000000000006 /* SupabaseClient+Brands.swift in Sources */,
+				BRTA5C000000000000000007 /* SupabaseClient+Moderation.swift in Sources */,
+				BRTA5C000000000000000008 /* SupabaseClient+Profiles.swift in Sources */,
+				BRTA5C000000000000000009 /* SupabaseClient+Follows.swift in Sources */,
+				BRTA5C000000000000000010 /* SupabaseClient+Activity.swift in Sources */,
+				BRTA5C000000000000000011 /* SupabaseClient+Groups.swift in Sources */,
+				BRTA5C000000000000000012 /* SupabaseClient+Alerts.swift in Sources */,
+				BRTA5C000000000000000013 /* SupabaseClient+Account.swift in Sources */,
+				BRTA5C000000000000000014 /* SupabaseClient+Attributes.swift in Sources */,
+				BRTA5C000000000000000015 /* BarRepository+Favorites.swift in Sources */,
+				BRTA5C000000000000000016 /* BarRepository+Fetching.swift in Sources */,
+				BRTA5C000000000000000017 /* BarRepository+Bars.swift in Sources */,
+				BRTA5C000000000000000018 /* BarRepository+Prices.swift in Sources */,
+				BRTA5C000000000000000019 /* BarRepository+PriceLevels.swift in Sources */,
+				BRTA5C000000000000000020 /* BarRepository+Ratings.swift in Sources */,
+				BRTA5C000000000000000021 /* BarRepository+Brands.swift in Sources */,
+				BRTA5C000000000000000022 /* BarRepository+Reports.swift in Sources */,
+				BRTA5C000000000000000023 /* BarRepository+Verification.swift in Sources */,
+				BRTA5C000000000000000024 /* BarRepository+CheckIns.swift in Sources */,
+				BRTA5C000000000000000025 /* BarRepository+Passport.swift in Sources */,
+				BRTA5C000000000000000026 /* BarRepository+Attributes.swift in Sources */,
+				BRTA5C000000000000000027 /* BarRepository+Badges.swift in Sources */,
 				AEF0363F303515D400BDA1CC /* UserSession.swift in Sources */,
 				AEF0364D3035B7AC00BDA1CC /* AddBarView.swift in Sources */,
 				AEF0365D3035C80000BDA1CC /* BarTabTheme.swift in Sources */,
@@ -741,12 +849,12 @@
 /* Begin PBXTargetDependency section */
 		AE7839753034F16B00F1555E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = AE7839623034F16A00F1555E /* BarTab */;
+			target = AE7839623034F16A00F1555E /* Bartap */;
 			targetProxy = AE7839743034F16B00F1555E /* PBXContainerItemProxy */;
 		};
 		AE78397F3034F16B00F1555E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = AE7839623034F16A00F1555E /* BarTab */;
+			target = AE7839623034F16A00F1555E /* Bartap */;
 			targetProxy = AE78397E3034F16B00F1555E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -880,7 +988,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BarTab/Info.plist;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "BarTab uses your Location to show nearby bars and their drink prices.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Bartap uses your Location to show nearby bars and their drink prices.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -914,7 +1022,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BarTab/Info.plist;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "BarTab uses your Location to show nearby bars and their drink prices.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Bartap uses your Location to show nearby bars and their drink prices.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -944,12 +1052,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.BarTabTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BartapTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BarTab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BarTab";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bartap.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bartap";
 			};
 			name = Debug;
 		};
@@ -963,12 +1071,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.BarTabTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BartapTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BarTab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BarTab";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bartap.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bartap";
 			};
 			name = Release;
 		};
@@ -980,12 +1088,12 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.BarTabUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BartapUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BarTab;
+				TEST_TARGET_NAME = Bartap;
 			};
 			name = Debug;
 		};
@@ -997,19 +1105,19 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.BarTabUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BartapUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BarTab;
+				TEST_TARGET_NAME = Bartap;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AE78395E3034F16A00F1555E /* Build configuration list for PBXProject "BarTab" */ = {
+		AE78395E3034F16A00F1555E /* Build configuration list for PBXProject "Bartap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AE7839853034F16B00F1555E /* Debug */,
@@ -1018,7 +1126,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AE7839873034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTab" */ = {
+		AE7839873034F16B00F1555E /* Build configuration list for PBXNativeTarget "Bartap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AE7839883034F16B00F1555E /* Debug */,
@@ -1027,7 +1135,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AE78398A3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTabTests" */ = {
+		AE78398A3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BartapTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AE78398B3034F16B00F1555E /* Debug */,
@@ -1036,7 +1144,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AE78398D3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BarTabUITests" */ = {
+		AE78398D3034F16B00F1555E /* Build configuration list for PBXNativeTarget "BartapUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AE78398E3034F16B00F1555E /* Debug */,

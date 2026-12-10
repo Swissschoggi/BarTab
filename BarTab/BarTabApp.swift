@@ -4,7 +4,7 @@ import Combine
 import UserNotifications
 
 @main
-struct BarTabApp: App {
+struct BartapApp: App {
 
     @StateObject private var barRepository = BarRepository()
     @StateObject private var userSession = UserSession()
@@ -35,7 +35,7 @@ struct BarTabApp: App {
         let cache = URLCache(
             memoryCapacity: 50 * 1024 * 1024,
             diskCapacity: 200 * 1024 * 1024,
-            diskPath: "BarTabURLCache"
+            diskPath: "BartapURLCache"
         )
         URLCache.shared = cache
     }
@@ -54,18 +54,22 @@ struct BarTabApp: App {
         .withRenderingMode(.alwaysTemplate)
 
         let barAppearance = UINavigationBarAppearance()
-        barAppearance.configureWithOpaqueBackground()
-        barAppearance.backgroundColor = .barTabBackgroundTint
+        barAppearance.configureWithTransparentBackground()
+        barAppearance.backgroundColor = .clear
+        barAppearance.shadowColor = .clear
+        barAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor.BartapPrimaryTint
+        ]
 
         let navigationBar = UINavigationBar.appearance()
         navigationBar.backIndicatorImage = backArrow
         navigationBar.backIndicatorTransitionMaskImage = backArrow
-        navigationBar.tintColor = .barTabPrimaryTint
+        navigationBar.tintColor = .BartapPrimaryTint
         navigationBar.standardAppearance = barAppearance
         navigationBar.scrollEdgeAppearance = barAppearance
         navigationBar.compactAppearance = barAppearance
 
-        UIBarButtonItem.appearance().tintColor = .barTabPrimaryTint
+        UIBarButtonItem.appearance().tintColor = .BartapPrimaryTint
     }
 
     var body: some Scene {
@@ -79,12 +83,16 @@ struct BarTabApp: App {
                 .environmentObject(liveLocationService)
                 .environmentObject(deepLinkRouter)
                 .environment(\.locale, languageManager.currentLocale)
-                .barTabToast(center: toastCenter)
+                .BartapToast(center: toastCenter)
                 .task {
                     await barRepository.fetchAllData()
                     await WidgetSnapshotService.refresh(barRepository: barRepository, locationService: locationService)
                 }
                 .onReceive(userSession.$currentUser) { user in
+                    // Never let a new account inherit the previous
+                    // account's live-location sharing state.
+                    liveLocationService.reconcileAccount(with: user?.id)
+
                     guard user != nil else { return }
                     Task { await barRepository.fetchAllData() }
                 }
@@ -110,7 +118,7 @@ struct BarTabApp: App {
         if url.scheme == SupabaseConfig.oauthCallbackScheme {
             if url.host == "reset-password" || url.host == nil || url.host == "" {
                 if url.fragment?.contains("access_token") == true {
-                    let success = await SupabaseAuthService().handleResetPasswordCallback(url)
+                    let success = await userSession.handlePasswordReset(url: url)
                     if success {
                         await MainActor.run {
                             toastCenter.show(String(localized: "Password updated successfully!"), kind: .success)
@@ -203,7 +211,7 @@ final class DeepLinkRouter: ObservableObject {
 
     @Published var destination: Destination?
 
-    /// Parses a `bartab://bar/<id>` or `bartab://group/<id>` URL.
+    /// Parses a `Bartap://bar/<id>` or `Bartap://group/<id>` URL.
     static func parse(url: URL) -> Destination? {
         guard url.scheme == SupabaseConfig.oauthCallbackScheme else { return nil }
 
