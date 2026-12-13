@@ -15,6 +15,10 @@
 //        Authorization: Bearer <anon or user JWT>
 //        Body: { "amount": 500, "currency": "chf" }   // amount in minor units
 //
+// CORS: the app uses its own HTTP client, so no browser origin is allowed by
+// default. Set the ALLOWED_ORIGINS secret (comma-separated) only if a web
+// client needs to call this.
+//
 // Response: { "clientSecret": "pi_..." }
 
 import Stripe from "npm:stripe@14";
@@ -35,34 +39,53 @@ const ALLOWED_TIP_AMOUNTS: Record<string, readonly number[]> = {
 
 const DEFAULT_CURRENCY = "chf";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// This endpoint is called by the iOS app with its own HTTP client, not by a
+// browser, so it needs no CORS headers at all. A wildcard would let any site
+// spend the caller's Supabase session creating PaymentIntents (Stripe cost and
+// rate-limit exposure). Origins listed in ALLOWED_ORIGINS are opted in for
+// future web use; leave it unset to keep the endpoint native-only.
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
-function json(body: unknown, status = 200): Response {
+function corsHeaders(origin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
+
+function json(body: unknown, status = 200, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...extra },
   });
 }
 
 Deno.serve(async (req) => {
+  const cors = corsHeaders(req.headers.get("origin"));
+
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response(null, { status: 204, headers: cors });
   }
 
   if (req.method !== "POST") {
-    return json({ error: "Method not allowed" }, 405);
+    return json({ error: "Method not allowed" }, 405, cors);
   }
 
   try {
     const body = await req.json().catch(() => null);
 
     if (!body || typeof body !== "object") {
-      return json({ error: "Invalid request body" }, 400);
+      return json({ error: "Invalid request body" }, 400, cors);
     }
 
     const currency = typeof body.currency === "string"
@@ -71,12 +94,12 @@ Deno.serve(async (req) => {
 
     const allowedAmounts = ALLOWED_TIP_AMOUNTS[currency];
     if (!allowedAmounts) {
-      return json({ error: "Unsupported currency" }, 400);
+      return json({ error: "Unsupported currency" }, 400, cors);
     }
 
     const amount = body.amount;
     if (!Number.isInteger(amount) || !allowedAmounts.includes(amount)) {
-      return json({ error: "Invalid tip amount" }, 400);
+      return json({ error: "Invalid tip amount" }, 400, cors);
     }
 
     const paymentIntent = await stripe.paymentIntents.create({
@@ -87,9 +110,9 @@ Deno.serve(async (req) => {
       metadata: { source: "bartap-tip-jar" },
     });
 
-    return json({ clientSecret: paymentIntent.client_secret });
+    return json({ clientSecret: paymentIntent.client_secret }, 200, cors);
   } catch (error) {
     console.error("create-payment-intent failed", error);
-    return json({ error: "Could not create payment intent" }, 400);
+    return json({ error: "Could not create payment intent" }, 400, cors);
   }
 });

@@ -1,0 +1,26 @@
+# Gitleaks config — scans for committed secrets in the pre-commit hook and CI.
+# Docs: https://github.com/gitleaks/gitleaks
+
+title = "Bartap secret scanning"
+
+[extend]
+# Keep the full upstream ruleset (AWS keys, Stripe keys, private keys, JWTs, …).
+useDefault = true
+
+[[rules]]
+# Private SSH keys, regardless of filename. The incident this config exists for.
+id = "ssh-private-key-unusual-path"
+description = "SSH private key committed outside ~/.ssh"
+regex = '''-----BEGIN (?:OPENSSH|RSA|EC|DSA|PGP) PRIVATE KEY-----'''
+keywords = ["PRIVATE KEY"]
+
+[[allowlists]]
+description = "Documentation only — prose may quote placeholder key formats"
+paths = [
+  '''(^|/)README\.md$''',
+  '''(^|/)CHANGELOG\.md$''',
+  '''(^|/)DESIGN_SYSTEM\.md$''',
+  '''(^|/)AGENTS\.md$''',
+  '''\.example(\.|$)''',
+  '''\.sample(\.|$)''',
+]

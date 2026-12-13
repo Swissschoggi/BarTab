@@ -12,3 +12,13 @@ CHANGELOG.md
 VERSIONING.md
 .opencode/
 .claude/
+
+# Secrets and SSH material — never commit these.
+.env
+.env.*
+*.pem
+*.p8
+*.key
+id_*
+!id_*.pub
+**/authorized_keys

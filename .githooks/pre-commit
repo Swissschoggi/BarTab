@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Pre-commit secret scan.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+#
+# Uses gitleaks when it is installed. Otherwise falls back to a small built-in
+# check so a key still cannot slip through on a machine without gitleaks.
+# Bypass (only when you are certain):  git commit --no-verify
+
+set -euo pipefail
+
+fail() {
+  printf '\n\033[31m✖ Commit blocked: %s\033[0m\n\n' "$1" >&2
+  printf 'If this is a false positive, re-run with:  git commit --no-verify\n\n' >&2
+  exit 1
+}
+
+# Files added/modified/renamed in this commit (staged), NUL-separated.
+mapfile -d '' -t staged < <(git diff --cached --name-only --diff-filter=ACMR -z)
+[ "${#staged[@]}" -eq 0 ] && exit 0
+
+# --- 1. Filenames that should never be committed -----------------------------
+for f in "${staged[@]}"; do
+  base=$(basename -- "$f")
+  case "$base" in
+    .env|.env.*|*.pem|*.p8|*.p12|*.pfx|*.key|id_rsa|id_dsa|id_ecdsa|id_ed25519|authorized_keys)
+      fail "'$f' looks like a secret file (matched '$base')."
+      ;;
+    id_*)
+      case "$base" in
+        *.pub) ;; # public keys are fine
+        *) fail "'$f' looks like an SSH private key." ;;
+      esac
+      ;;
+  esac
+done
+
+# --- 2. gitleaks, when available --------------------------------------------
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner --config .gitleaks.toml >/dev/null \
+    || fail "gitleaks found a secret in the staged changes (run: gitleaks protect --staged -v)."
+  exit 0
+fi
+
+# --- 3. Fallback content scan ------------------------------------------------
+# Added lines only, so existing code doesn't trip the hook.
+added=$(git diff --cached -U0 --no-color --diff-filter=ACMR -- "${staged[@]}" \
+  | grep -E '^\+' | grep -v '^+++' || true)
+
+check() { # pattern, label
+  if printf '%s\n' "$added" | grep -Eq -- "$1"; then
+    fail "$2 detected in staged changes."
+  fi
+}
+
+check '-----BEGIN [A-Z ]*PRIVATE KEY-----' 'Private key block'
+check 'sk_live_[0-9A-Za-z]{10,}'           'Stripe live secret key'
+check 'gh[pousr]_[0-9A-Za-z]{20,}'         'GitHub token'
+check 'AKIA[0-9A-Z]{16}'                   'AWS access key ID'
+check 'xox[abprs]-[0-9A-Za-z-]{10,}'       'Slack token'
+check 'AIza[0-9A-Za-z_-]{30,}'             'Google API key'
+check '(SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY)[[:space:]]*[:=][[:space:]]*["'\'']?ey[A-Za-z0-9._-]{20,}' 'Hardcoded service-role/secret key'
+
+printf '\033[33m• gitleaks not installed — used the built-in fallback scan.\033[0m\n' >&2
+printf '  Install it for full coverage: https://github.com/gitleaks/gitleaks#installing\n' >&2

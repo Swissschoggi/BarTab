@@ -6,22 +6,49 @@
 //
 // Setup (Supabase web dashboard):
 //   1. Edge Functions -> New function -> name it "price-alert" -> paste
-//      this file -> Deploy.
+//      this file -> Deploy. Deploy it with `--no-verify-jwt` (Database
+//      Webhooks cannot send a JWT).
 //   2. Edge Functions -> price-alert -> Secrets -> add:
-//        APNS_KEY_ID       (your .p8 Key ID)
-//        APNS_TEAM_ID      (your 10-char Apple Team ID)
-//        APNS_PRIVATE_KEY  (the full .p8 contents, including the BEGIN/END lines)
-//        APNS_BUNDLE_ID    (e.g. com.bartap.app)
+//        APNS_KEY_ID                 (your .p8 Key ID)
+//        APNS_TEAM_ID                (your 10-char Apple Team ID)
+//        APNS_PRIVATE_KEY            (the full .p8 contents, incl. BEGIN/END lines)
+//        APNS_BUNDLE_ID              (e.g. com.bartap.app)
+//        PRICE_ALERT_WEBHOOK_SECRET  (long random string: openssl rand -hex 32)
 //   3. Database -> Webhooks -> Create webhook:
 //        Table: prices
 //        Events: INSERT
 //        URL: https://<project-ref>.supabase.co/functions/v1/price-alert
+//        HTTP Headers: add `x-webhook-secret: <the same random string>`
 //      (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are injected automatically.)
+//
+// Why the shared secret: Supabase Database Webhooks do not sign their requests
+// with a JWT, so this function is deployed with `--no-verify-jwt` and is
+// otherwise reachable by anyone on the internet. Without a check, a forged POST
+// could push notifications to real devices. The secret header is verified
+// before the body is read, and the function fails closed when the secret is
+// not configured.
 
 const encoder = new TextEncoder();
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const WEBHOOK_SECRET = Deno.env.get("PRICE_ALERT_WEBHOOK_SECRET");
+const WEBHOOK_SECRET_HEADER = "x-webhook-secret";
+
+// Compare via fixed-length digests so neither the value nor its length leaks
+// through timing.
+async function secretMatches(provided: string | null): Promise<boolean> {
+  if (!provided || !WEBHOOK_SECRET) return false;
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(provided)),
+    crypto.subtle.digest("SHA-256", encoder.encode(WEBHOOK_SECRET)),
+  ]);
+  const left = new Uint8Array(a);
+  const right = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left[i] ^ right[i];
+  return diff === 0;
+}
 
 function base64URL(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -92,6 +119,23 @@ async function supabaseQuery(path: string): Promise<any> {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+
+  // Authenticate the caller before touching the body. Misconfigured function
+  // (no secret set) fails closed rather than accepting anything.
+  if (!WEBHOOK_SECRET) {
+    console.error("PRICE_ALERT_WEBHOOK_SECRET is not set");
+    return new Response(JSON.stringify({ error: "Webhook not configured" }), {
+      status: 503,
+      headers: { "content-type": "application/json" },
+    });
+  }
+
+  if (!(await secretMatches(req.headers.get(WEBHOOK_SECRET_HEADER)))) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "content-type": "application/json" },
+    });
+  }
 
   try {
     const { record } = await req.json();

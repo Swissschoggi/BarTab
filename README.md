@@ -69,6 +69,7 @@ BarTabTests/         unit tests
 BarTabUITests/       UI tests
 supabase/functions/  Edge Functions
 web/                 the site at bartap.info
+scripts/             maintenance scripts
 ```
 
 ## Running it yourself
@@ -96,11 +97,31 @@ To deploy the Edge Functions:
 
 ```bash
 supabase functions deploy waitlist
-supabase functions deploy price-alert
+# Database Webhooks cannot send a JWT, so the caller is authenticated with a
+# shared secret header instead (see the file header for setup).
+supabase functions deploy price-alert --no-verify-jwt
 supabase functions deploy create-payment-intent
 ```
 
+`price-alert` needs a `PRICE_ALERT_WEBHOOK_SECRET` secret and a matching
+`x-webhook-secret` header on the Database Webhook; without both, the function
+rejects every request. `create-payment-intent` allows no browser origin by
+default — add `ALLOWED_ORIGINS` only if a web client starts calling it.
+
 To look at the website, open `web/index.html` in a browser.
+
+### Secret scanning
+
+Commits are scanned for keys and tokens before they land:
+
+```bash
+git config core.hooksPath .githooks   # enable the pre-commit hook (once per clone)
+```
+
+The hook at `.githooks/pre-commit` uses [gitleaks](https://github.com/gitleaks/gitleaks)
+when it is installed and falls back to a built-in pattern check otherwise.
+`.github/workflows/secret-scan.yml` runs the same scan in CI. Configuration
+lives in `.gitleaks.toml`.
 
 ### Deploying the website
 
