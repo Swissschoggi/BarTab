@@ -182,7 +182,7 @@ enum FriendlyError {
         case 404:
             return "That entry could not be found."
         case 500...599:
-            return "Bartap's server is having trouble right now. Please try again soon."
+            return "BarTab's server is having trouble right now. Please try again soon."
         default:
             return "Something went wrong. Please try again."
         }

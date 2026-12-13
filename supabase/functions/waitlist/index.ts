@@ -18,7 +18,7 @@ const TURNSTILE_SECRET = Deno.env.get("TURNSTILE_SECRET")!;
 // RESEND_FROM_EMAIL must be an address on a domain verified in Resend.
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const RESEND_FROM_EMAIL = Deno.env.get("RESEND_FROM_EMAIL") ?? "no-reply@bartap.info";
-const RESEND_FROM_NAME = Deno.env.get("RESEND_FROM_NAME") ?? "Bartap";
+const RESEND_FROM_NAME = Deno.env.get("RESEND_FROM_NAME") ?? "BarTab";
 const RESEND_API_URL = "https://api.resend.com/emails";
 
 // Comma-separated list of origins allowed to call this endpoint. Browsers
@@ -131,16 +131,16 @@ async function emailExists(email: string): Promise<boolean> {
 async function sendWelcomeEmail(email: string): Promise<void> {
   if (!RESEND_API_KEY) return;
 
-  const subject = "You're on the Bartap list 🍻";
+  const subject = "You're on the BarTab list 🍻";
   const textContent =
-    "Thanks for signing up for Bartap, you're on the list.\n\n" +
-    "We'll email you the moment Bartap is ready where you are. " +
-    "No spam, just the good stuff.\n\nThe Bartap team";
+    "Thanks for signing up for BarTab, you're on the list.\n\n" +
+    "We'll email you the moment BarTab is ready where you are. " +
+    "No spam, just the good stuff.\n\nThe BarTab team";
 
   const htmlContent =
-    `<p>Thanks for signing up for <strong>Bartap</strong>, you're on the list.</p>` +
-    `<p>We'll email you the moment Bartap is ready where you are. No spam, just the good stuff.</p>` +
-    `<p>The Bartap team</p>`;
+    `<p>Thanks for signing up for <strong>BarTab</strong>, you're on the list.</p>` +
+    `<p>We'll email you the moment BarTab is ready where you are. No spam, just the good stuff.</p>` +
+    `<p>The BarTab team</p>`;
 
   try {
     await fetch(RESEND_API_URL, {

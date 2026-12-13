@@ -154,7 +154,7 @@ struct ProfileView: View {
                 title: String(localized: "Me"),
                 subtitle: currentUser == nil
                     ? String(localized: "Sign in to manage your contributions.")
-                    : String(localized: "Your Bartap profile.")
+                    : String(localized: "Your BarTab profile.")
             )
 
             if let fetchedAt = barRepository.lastFetchedAt {

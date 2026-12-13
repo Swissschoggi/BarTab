@@ -90,7 +90,7 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
-The app talks to a Supabase backend. To use your own, set `projectURL` and `anonKey` in `BarTab/Models/SupbabaseClient.swift`. The tip jar also needs a Stripe publishable key in the same file, which you can leave empty if you don't need it. Keep secret keys (Supabase service role, Stripe secret) out of the repo and in your Supabase function secrets.
+The app talks to a Supabase backend. To use your own, set `projectURL` and `anonKey` in `BarTab/Models/SupabaseClient.swift`. The tip jar also needs a Stripe publishable key in the same file, which you can leave empty if you don't need it. Keep secret keys (Supabase service role, Stripe secret) out of the repo and in your Supabase function secrets.
 
 To deploy the Edge Functions:
 

@@ -241,7 +241,7 @@ struct BarHopView: View {
                 .font(.BartapHeading)
                 .foregroundColor(.BartapText)
 
-            Text(String(localized: "Bartap will find the cheapest bars for your drink within walking distance and draw the route."))
+            Text(String(localized: "BarTab will find the cheapest bars for your drink within walking distance and draw the route."))
                 .font(.BartapSmall)
                 .foregroundColor(.BartapSecondary)
                 .multilineTextAlignment(.center)

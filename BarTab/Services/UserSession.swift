@@ -325,7 +325,7 @@ final class UserSession: ObservableObject {
     ) async -> User {
 
         let fallbackUsername = session.user.username.isEmpty
-            ? "Bartap User"
+            ? "BarTab User"
             : session.user.username
 
         let profile = await authService.fetchProfile(

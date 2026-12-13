@@ -12,3 +12,9 @@ CHANGELOG.md
 VERSIONING.md
 .opencode/
 .claude/
+# Local secrets / keys
+id_nas
+id_nas.pub
+*.pem
+.env
+.env.*

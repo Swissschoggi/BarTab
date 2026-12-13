@@ -708,7 +708,7 @@ final class SupabaseAuthService {
                 separatedBy: "@"
             ).first ?? email
         } else {
-            username = "Bartap User"
+            username = "BarTab User"
         }
 
         let expiresAt: Date?

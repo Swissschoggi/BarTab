@@ -195,7 +195,9 @@ final class LiveLocationService: ObservableObject {
                 accuracy: location.horizontalAccuracy
             )
         } catch {
+            #if DEBUG
             print("Failed to push live location: \(error)")
+            #endif
         }
     }
 
@@ -209,7 +211,9 @@ final class LiveLocationService: ObservableObject {
         do {
             try await SupabaseClient.shared.deleteLiveLocation(userID: userID)
         } catch {
+            #if DEBUG
             print("Failed to clear live location: \(error)")
+            #endif
         }
     }
 
@@ -221,7 +225,9 @@ final class LiveLocationService: ObservableObject {
             )
             friendsLocations = Dictionary(uniqueKeysWithValues: locations.map { ($0.userID, $0) })
         } catch {
+            #if DEBUG
             print("Failed to fetch friends locations: \(error)")
+            #endif
         }
     }
 }

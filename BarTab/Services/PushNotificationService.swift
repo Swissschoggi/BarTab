@@ -36,7 +36,9 @@ final class PushNotificationService: ObservableObject {
     }
 
     func didFailToRegisterForRemoteNotificationsWithError(_ error: Error) {
+        #if DEBUG
         print("Failed to register for remote notifications: \(error)")
+        #endif
     }
 
     private func sendTokenToSupabase(_ token: String) async {
@@ -44,7 +46,9 @@ final class PushNotificationService: ObservableObject {
         do {
             try await SupabaseClient.shared.updateDeviceToken(userID: userID, token: token)
         } catch {
+            #if DEBUG
             print("Failed to send device token to Supabase: \(error)")
+            #endif
         }
     }
 

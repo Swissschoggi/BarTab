@@ -1233,7 +1233,7 @@ struct BarView: View {
     }
 
     private var shareText: String {
-        "Check out \(currentBar.name) on Bartap!"
+        "Check out \(currentBar.name) on BarTab!"
     }
 
     private var canDeleteBar: Bool {
@@ -1292,7 +1292,7 @@ struct BarView: View {
         guard let user = userSession.currentUser else { return }
         barRepository.reportBar(currentBar, reason: reason, reportedBy: user)
         HapticEngine.success()
-        toastCenter.show(String(localized: "Reported - thanks for helping keep Bartap accurate."), kind: .success)
+        toastCenter.show(String(localized: "Reported - thanks for helping keep BarTab accurate."), kind: .success)
     }
 
     private func reportPriceGroup(_ group: PriceGroup, reason: ReportReason) {
@@ -1307,7 +1307,7 @@ struct BarView: View {
             reportedBy: user
         )
         HapticEngine.success()
-        toastCenter.show(String(localized: "Reported - thanks for helping keep Bartap accurate."), kind: .success)
+        toastCenter.show(String(localized: "Reported - thanks for helping keep BarTab accurate."), kind: .success)
     }
 
     private func deleteBar() {

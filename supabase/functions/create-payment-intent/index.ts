@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
       amount,
       currency,
       automatic_payment_methods: { enabled: true },
-      description: "Bartap tip",
+      description: "BarTab tip",
       metadata: { source: "bartap-tip-jar" },
     });
 

@@ -762,8 +762,16 @@
       // Click caption to scroll to frame
       captions.forEach((cap, i) => {
         cap.style.cursor = 'pointer';
+        cap.setAttribute('role', 'button');
+        cap.tabIndex = 0;
         cap.addEventListener('click', () => {
           frames[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+        cap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            frames[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
         });
       });
 

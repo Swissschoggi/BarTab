@@ -308,7 +308,7 @@ struct SettingsView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Bartap")
+                            Text("BarTab")
                                 .font(.BartapBody)
                                 .fontWeight(.semibold)
                                 .foregroundColor(.BartapText)
@@ -376,7 +376,7 @@ struct SettingsView: View {
                             Button {
                                 UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
                                 toastCenter.show(
-                                    String(localized: "Restart Bartap to replay onboarding"),
+                                    String(localized: "Restart BarTab to replay onboarding"),
                                     kind: .success
                                 )
                             } label: {
@@ -403,7 +403,7 @@ struct SettingsView: View {
                                 .foregroundColor(.BartapText)
                         }
 
-                        Text(String(localized: "If Bartap helped you find your favorite spot, consider tipping. Every dollar goes toward keeping the app running."))
+                        Text(String(localized: "If BarTab helped you find your favorite spot, consider tipping. Every dollar goes toward keeping the app running."))
                             .font(.BartapBody)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)

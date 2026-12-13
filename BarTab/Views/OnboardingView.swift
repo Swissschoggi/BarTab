@@ -125,7 +125,7 @@ private enum OnboardingPage: CaseIterable {
 
     var title: String {
         switch self {
-        case .welcome: return String(localized: "Welcome to Bartap")
+        case .welcome: return String(localized: "Welcome to BarTab")
         case .location: return String(localized: "Find bars near you")
         case .notifications: return String(localized: "Never miss a deal")
         case .interests: return String(localized: "What do you drink?")

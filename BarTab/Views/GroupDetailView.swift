@@ -384,7 +384,7 @@ struct GroupDetailView: View {
     }
 
     private func shareGroup() {
-        let shareText = "Join my group \"\(group.name)\" on Bartap! 🍺"
+        let shareText = "Join my group \"\(group.name)\" on BarTab! 🍺"
         shareItems = [shareText, DeepLink.group(group.id)]
     }
 }

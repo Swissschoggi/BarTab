@@ -75,7 +75,7 @@ struct LoginView: View {
                                 .foregroundColor(.white)
                         }
 
-                        Text(String(localized: "Welcome to Bartap"))
+                        Text(String(localized: "Welcome to BarTab"))
                             .font(.BartapTitle)
                             .foregroundColor(.BartapText)
 
@@ -331,7 +331,7 @@ struct LoginView: View {
 
 
                     Text(
-                        String(localized: "Your account lives on Bartap's server. ")
+                        String(localized: "Your account lives on BarTab's server. ")
                     )
                     .font(.BartapSmall)
                     .foregroundColor(.BartapSecondary)

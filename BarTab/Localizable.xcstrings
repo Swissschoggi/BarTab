@@ -1869,24 +1869,24 @@
         }
       }
     },
-    "Welcome to Bartap": {
+    "Welcome to BarTab": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Willkommen bei Bartap"
+            "value": "Willkommen bei BarTab"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bienvenue sur Bartap"
+            "value": "Bienvenue sur BarTab"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benvenuto su Bartap"
+            "value": "Benvenuto su BarTab"
           }
         }
       }
@@ -2001,24 +2001,24 @@
         }
       }
     },
-    "Your Bartap profile.": {
+    "Your BarTab profile.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Bartap-Profil."
+            "value": "Dein BarTab-Profil."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton profil Bartap."
+            "value": "Ton profil BarTab."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo profilo Bartap."
+            "value": "Il tuo profilo BarTab."
           }
         }
       }
@@ -3513,24 +3513,24 @@
         }
       }
     },
-    "Bartap will pick three bars within walking distance and draw the route.": {
+    "BarTab will find the cheapest bars for your drink within walking distance and draw the route.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bartap wählt drei Bars in Gehweite und zeichnet die Route."
+            "value": "BarTab findet die günstigsten Bars für dein Getränk in Gehweite und zeichnet die Route."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bartap choisit trois bars à proximité et trace l'itinéraire."
+            "value": "BarTab trouve les bars les moins chers pour ta boisson à quelques pas et trace l'itinéraire."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bartap sceglie tre bar a portata di passo e traccia il percorso."
+            "value": "BarTab trova i bar più economici per il tuo drink a pochi passi e traccia il percorso."
           }
         }
       }
@@ -6359,24 +6359,24 @@
         }
       }
     },
-    "If Bartap helped you find your favorite spot, consider tipping. Every dollar goes toward keeping the app running.": {
+    "If BarTab helped you find your favorite spot, consider tipping. Every dollar goes toward keeping the app running.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn Bartap dir geholfen hat, deinen Lieblingsort zu finden, überwirf uns doch ein Trinkgeld. Jeder Dollar hilft, die App am Laufen zu halten."
+            "value": "Wenn BarTab dir geholfen hat, deinen Lieblingsort zu finden, überwirf uns doch ein Trinkgeld. Jeder Dollar hilft, die App am Laufen zu halten."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si Bartap t'a aidé à trouver ton endroit préféré, pense à laisser un pourboire. Chaque dollar permet de maintenir l'app en ligne."
+            "value": "Si BarTab t'a aidé à trouver ton endroit préféré, pense à laisser un pourboire. Chaque dollar permet de maintenir l'app en ligne."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se Bartap ti ha aiutato a trovare il tuo posto preferito, lascia una mancia. Ogni dollaro serve a mantenere l'app attiva."
+            "value": "Se BarTab ti ha aiutato a trovare il tuo posto preferito, lascia una mancia. Ogni dollaro serve a mantenere l'app attiva."
           }
         }
       }
@@ -9193,24 +9193,24 @@
         }
       }
     },
-    "Reported - thanks for helping keep Bartap accurate.": {
+    "Reported - thanks for helping keep BarTab accurate.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemeldet – danke, dass du Bartap genau hältst."
+            "value": "Gemeldet – danke, dass du BarTab genau hältst."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Signalé – merci d'aider à garder Bartap précis."
+            "value": "Signalé – merci d'aider à garder BarTab précis."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segnalato – grazie per aiutare a mantenere Bartap accurato."
+            "value": "Segnalato – grazie per aiutare a mantenere BarTab accurato."
           }
         }
       }
@@ -9281,24 +9281,24 @@
         }
       }
     },
-    "Restart Bartap to replay onboarding": {
+    "Restart BarTab to replay onboarding": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte Bartap neu, um das Onboarding zu wiederholen"
+            "value": "Starte BarTab neu, um das Onboarding zu wiederholen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redémarre Bartap pour revoir l'onboarding"
+            "value": "Redémarre BarTab pour revoir l'onboarding"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riavvia Bartap per rivedere l'onboarding"
+            "value": "Riavvia BarTab per rivedere l'onboarding"
           }
         }
       }
@@ -11945,24 +11945,24 @@
         }
       }
     },
-    "Your account lives on Bartap's server. ": {
+    "Your account lives on BarTab's server. ": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Konto befindet sich auf Bartaps Server."
+            "value": "Dein Konto liegt auf dem Server von BarTab."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton compte vit sur le serveur de Bartap."
+            "value": "Ton compte vit sur le serveur de BarTab."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo account vive sul server di Bartap."
+            "value": "Il tuo account vive sul server di BarTab."
           }
         }
       }
