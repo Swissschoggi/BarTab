@@ -2,13 +2,14 @@
 # Purge the committed SSH key from every commit in this repository.
 #
 # Deleting the file in a new commit is not enough: the key stays in history and
-# anyone who cloned, forked or mirrored the repo can still read it. This script
-# rewrites every commit with git-filter-repo and leaves the force-push to you.
+# anyone who cloned, forked, mirrored or scraped the repo can still read it.
+# This script rewrites every commit with git-filter-repo and stops before
+# pushing, so you decide when the rewritten history goes out.
 #
 # Prerequisites:
-#   - pipx install git-filter-repo      (or: pip install git-filter-repo)
+#   - pipx install git-filter-repo   (or: pip install git-filter-repo)
 #   - A clean working tree
-#   - A moment when nobody else is pushing (a rewrite invalidates their clones)
+#   - A moment when nobody else is pushing
 #
 # Usage:  ./scripts/purge-secret-key.sh
 #
@@ -18,6 +19,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+STAMP=$(date +%Y%m%d-%H%M%S)
 
 # --- Preconditions -----------------------------------------------------------
 if ! command -v git-filter-repo >/dev/null 2>&1; then
@@ -37,14 +40,44 @@ if [ -z "$ORIGIN_URL" ]; then
   exit 1
 fi
 
-# --- Safety net: a full backup bundle ----------------------------------------
-BACKUP="../$(basename "$PWD")-pre-purge-$(date +%Y%m%d-%H%M%S).bundle"
+# --- Bring local branches up to date ----------------------------------------
+# A local branch that is behind origin would be force-pushed backwards,
+# silently dropping commits. Fast-forward first.
+git fetch --prune origin
+for branch in main dev; do
+  git rev-parse --verify --quiet "$branch" >/dev/null || continue
+  git rev-parse --verify --quiet "origin/$branch" >/dev/null || continue
+  if [ "$(git rev-list --count "origin/$branch..$branch")" -eq 0 ] \
+     && [ "$(git rev-list --count "$branch..origin/$branch")" -gt 0 ]; then
+    if [ "$branch" = "$(git rev-parse --abbrev-ref HEAD)" ]; then
+      git merge --ff-only "origin/$branch"
+    else
+      git fetch origin "$branch:$branch"
+    fi
+    echo "Fast-forwarded '$branch' to origin/$branch."
+  fi
+done
+
+# --- The stash can hold the key too -----------------------------------------
+# filter-repo does not rewrite refs/stash, so a stash base pointing at an old
+# commit keeps the key blob reachable locally. Save the work as a patch, then
+# drop the stash so the object really goes away.
+if git rev-parse --verify --quiet refs/stash >/dev/null; then
+  STASH_PATCH="../$(basename "$PWD")-stash-$STAMP.patch"
+  git stash show -p --include-untracked stash@{0} > "$STASH_PATCH" || true
+  echo "Stash saved to: $STASH_PATCH"
+  echo "Dropping the stash so the old key blob is not kept alive by it."
+  git stash drop
+fi
+
+# --- Safety net: a full backup bundle ---------------------------------------
+BACKUP="../$(basename "$PWD")-pre-purge-$STAMP.bundle"
 git bundle create "$BACKUP" --all
 echo "Backup written to: $BACKUP"
 echo "Restore with: git clone $BACKUP restored-repo"
 
 # --- Rewrite -----------------------------------------------------------------
-# --invert-paths: drop these paths from the whole tree and every commit.
+# --invert-paths: drop these paths from every commit.
 # git-filter-repo removes the origin remote on purpose; it is re-added below.
 git filter-repo --invert-paths \
   --path id_nas \
@@ -63,16 +96,17 @@ if git rev-list --all --objects | grep -qE '(^| )id_nas(\.pub)?$'; then
   exit 1
 fi
 
-cat <<'EOF'
+cat <<EOF
 
 History rewritten and verified. Nothing has been pushed yet.
 
 Next steps:
   1. git push --force-with-lease origin main dev
-  2. Ask every collaborator to re-clone (old clones will re-introduce the key
-     if they push).
-  3. On GitHub, ask Support to purge cached views / forks of the old commits if
-     the repo was public long enough to be cloned or mirrored.
-  4. Delete the backup bundle once you are satisfied:
+  2. Check that no other branch on the remote still points at old commits:
+       git ls-remote origin
+  3. This repository is public, so the old commits may be cached by GitHub
+     (and by any mirror or scraped copy). Ask GitHub Support to purge them if
+     the key was ever public — and revoke the key on the host regardless.
+  4. Delete the backups once you are satisfied:
+       rm "$BACKUP" ${STASH_PATCH:+"$STASH_PATCH"}
 EOF
-echo "     rm '$BACKUP'"

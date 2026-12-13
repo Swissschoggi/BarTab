@@ -14,6 +14,14 @@ description = "SSH private key committed outside ~/.ssh"
 regex = '''-----BEGIN (?:OPENSSH|RSA|EC|DSA|PGP) PRIVATE KEY-----'''
 keywords = ["PRIVATE KEY"]
 
+[[rules]]
+# Supabase service_role keys are JWTs too, so the generic jwt rule cannot tell
+# them from the public anon key. Check the role claim in plaintext form.
+id = "supabase-service-role-claim"
+description = "Supabase service_role claim in source"
+regex = '''"role"\s*:\s*"service_role"'''
+keywords = ["service_role"]
+
 [[allowlists]]
 description = "Documentation only — prose may quote placeholder key formats"
 paths = [
@@ -24,3 +32,29 @@ paths = [
   '''\.example(\.|$)''',
   '''\.sample(\.|$)''',
 ]
+
+[[allowlists]]
+# The Supabase anon key is a JWT and ships inside the app and the site by
+# design; access is enforced by RLS, not by hiding it. Only these three files
+# hold it, and the pre-commit hook additionally decodes every staged JWT and
+# rejects anything whose role is service_role.
+description = "Supabase anon key — public by design"
+paths = [
+  '''(^|/)web/index\.html$''',
+  '''(^|/)web/api/waitlist\.js$''',
+  '''(^|/)BarTab/Models/SupbabaseClient\.swift$''',
+]
+regexes = [
+  '''eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}''',
+]
+
+[[allowlists]]
+# The scanner's own pattern definitions, not secrets.
+description = "Secret scanner implementation"
+condition = "AND"
+paths = [
+  '''(^|/)\.githooks/pre-commit$''',
+  '''(^|/)\.gitleaks\.toml$''',
+]
+rules = ["supabase-service-role-claim"]
+

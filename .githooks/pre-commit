@@ -3,8 +3,11 @@
 #
 # Enable once per clone:   git config core.hooksPath .githooks
 #
-# Uses gitleaks when it is installed. Otherwise falls back to a small built-in
-# check so a key still cannot slip through on a machine without gitleaks.
+# Three layers, all cheap:
+#   1. filenames that should never be committed,
+#   2. JWTs decoded so a service_role key cannot hide as the public anon key,
+#   3. built-in pattern checks, plus gitleaks when it is installed.
+#
 # Bypass (only when you are certain):  git commit --no-verify
 
 set -euo pipefail
@@ -35,18 +38,33 @@ for f in "${staged[@]}"; do
   esac
 done
 
-# --- 2. gitleaks, when available --------------------------------------------
-if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks protect --staged --redact --no-banner --config .gitleaks.toml >/dev/null \
-    || fail "gitleaks found a secret in the staged changes (run: gitleaks protect --staged -v)."
-  exit 0
-fi
-
-# --- 3. Fallback content scan ------------------------------------------------
-# Added lines only, so existing code doesn't trip the hook.
+# Added lines only, so existing code does not trip the checks.
 added=$(git diff --cached -U0 --no-color --diff-filter=ACMR -- "${staged[@]}" \
   | grep -E '^\+' | grep -v '^+++' || true)
+[ -z "$added" ] && exit 0
 
+# --- 2. JWTs: allow anon/authenticated, refuse anything else -----------------
+# The Supabase anon key is committed on purpose; gitleaks cannot tell it from a
+# service_role key, which bypasses RLS. Decoding the payload can.
+jwts=$(printf '%s\n' "$added" \
+  | grep -oE 'eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}' || true)
+
+while IFS= read -r token; do
+  [ -z "$token" ] && continue
+  payload=$(printf '%s' "$token" | cut -d. -f2 | tr '_-' '/+')
+  case $((${#payload} % 4)) in
+    2) payload="${payload}==" ;;
+    3) payload="${payload}=" ;;
+  esac
+  decoded=$(printf '%s' "$payload" | base64 -d 2>/dev/null || true)
+  case "$decoded" in
+    *'"role":"service_role"'*|*'"role": "service_role"'*)
+      fail "a Supabase service_role JWT is staged. That key bypasses RLS and belongs in Edge Function secrets only."
+      ;;
+  esac
+done <<< "$jwts"
+
+# --- 3. Built-in pattern checks ----------------------------------------------
 check() { # pattern, label
   if printf '%s\n' "$added" | grep -Eq -- "$1"; then
     fail "$2 detected in staged changes."
@@ -59,7 +77,21 @@ check 'gh[pousr]_[0-9A-Za-z]{20,}'         'GitHub token'
 check 'AKIA[0-9A-Z]{16}'                   'AWS access key ID'
 check 'xox[abprs]-[0-9A-Za-z-]{10,}'       'Slack token'
 check 'AIza[0-9A-Za-z_-]{30,}'             'Google API key'
-check '(SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY)[[:space:]]*[:=][[:space:]]*["'\'']?ey[A-Za-z0-9._-]{20,}' 'Hardcoded service-role/secret key'
+check 'SUPABASE_SERVICE_ROLE_KEY[[:space:]]*[:=][[:space:]]*["'\'']?ey[A-Za-z0-9._-]{20,}' 'Hardcoded service-role key'
 
-printf '\033[33m• gitleaks not installed — used the built-in fallback scan.\033[0m\n' >&2
-printf '  Install it for full coverage: https://github.com/gitleaks/gitleaks#installing\n' >&2
+# --- 4. gitleaks, when available ---------------------------------------------
+if command -v gitleaks >/dev/null 2>&1; then
+  set +e
+  gitleaks git --staged --redact --no-banner --config .gitleaks.toml >/dev/null 2>&1
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    # gitleaks < 8.19 has no `git` subcommand; fall back to `protect`.
+    gitleaks protect --staged --redact --no-banner --config .gitleaks.toml >/dev/null 2>&1
+    rc=$?
+  fi
+  set -e
+  [ "$rc" -eq 0 ] || fail "gitleaks found a secret in the staged changes (run: gitleaks git --staged -v)."
+else
+  printf '\033[33m• gitleaks not installed — only the built-in checks ran.\033[0m\n' >&2
+  printf '  Install it: https://github.com/gitleaks/gitleaks#installing\n' >&2
+fi
